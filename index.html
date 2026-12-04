@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a07">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Перегон">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a07'/%3E%3Ccircle cx='32' cy='30' r='14' fill='%23ff7a1a'/%3E%3Ccircle cx='27' cy='25' r='5' fill='%23ffb020'/%3E%3Crect x='28' y='44' width='8' height='10' rx='3' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<title>Перегон · прямоток v12</title>
+<style>
+:root{--bg:#0c0a07;--bg2:#14100a;--surf:#1e1811;--surf2:#282016;--over:#352b1d;--over2:#41341f;--line:#453827;--line2:#5c4a30;--txt:#f7efe2;--mut:#b3a289;--dim:#7f6f58;--copper:#ff7a1a;--ember:#ff3b30;--flame:#ffb020;--gold:#e8c46a;--spirit:#3ddc84;--vapor:#22d3ee;--tails:#c084fc;--ok:#2fbf71;--warn:#ffb020;--bad:#ff4d42;--info:#22d3ee;--mono:ui-monospace,"SF Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--grid:#3a2f20;--chartbg:#151009;--shadow:0 10px 30px rgba(0,0,0,.45);--r:14px}
+[data-theme="light"]{--bg:#f2e9db;--bg2:#ece1cf;--surf:#fbf6ec;--surf2:#f3ead9;--over:#eadfc8;--over2:#e0d2b4;--line:#d8c8a8;--line2:#c4ae85;--txt:#241a0e;--mut:#6b5b41;--dim:#93815f;--copper:#d95f00;--ember:#d92b20;--flame:#c07f00;--gold:#9a7a1e;--spirit:#0f9d58;--vapor:#0891b2;--tails:#8b3fd6;--ok:#178a4c;--warn:#b26a00;--bad:#c62828;--info:#0891b2;--grid:#d9c9a9;--chartbg:#f7f0e2;--shadow:0 8px 24px rgba(120,90,40,.18)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{min-height:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.5;padding:0 12px 80px;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(55% 40% at 6% -6%,rgba(255,122,26,.14),transparent 62%),radial-gradient(42% 34% at 96% 0%,rgba(34,211,238,.10),transparent 60%),radial-gradient(50% 42% at 50% 108%,rgba(192,132,252,.07),transparent 60%),linear-gradient(170deg,var(--bg),var(--bg2) 55%,var(--bg))}
+[data-theme="light"] body::before{opacity:.55}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+::selection{background:var(--copper);color:#170c03}
+*{scrollbar-width:thin;scrollbar-color:var(--line2) var(--surf)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--surf);border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--copper),var(--flame));border-radius:8px;border:2px solid var(--surf)}
+.wrap{max-width:980px;margin:0 auto}
+header{position:sticky;top:0;z-index:50;margin:0 -12px 12px;padding:10px 12px 8px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--copper),var(--flame),var(--vapor),transparent);opacity:.7}
+.hrow{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;white-space:nowrap}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--flame),var(--copper) 60%,#8a3d00);box-shadow:0 0 12px var(--copper);animation:ember 2.6s ease-in-out infinite}
+@keyframes ember{50%{box-shadow:0 0 20px var(--flame)}}
+.brand small{color:var(--dim);font-weight:600;font-size:11px}.hspace{flex:1}
+.pill{font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--over);color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.pill[data-p="1"]{color:#ff8a7a;border-color:var(--ember);background:rgba(255,59,48,.12)}
+.pill[data-p="2"]{color:var(--spirit);border-color:var(--spirit);background:rgba(61,220,132,.10)}
+.pill[data-p="3"]{color:var(--flame);border-color:var(--flame);background:rgba(255,176,32,.12)}
+.pill[data-p="4"]{color:var(--tails);border-color:var(--tails);background:rgba(192,132,252,.12)}
+[data-theme="light"] .pill[data-p="1"]{color:var(--ember)}
+.htimer{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:700}
+.iconbtn{width:42px;height:42px;min-height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--over);color:var(--txt);font-size:17px;display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
+.iconbtn:hover{border-color:var(--copper);box-shadow:0 0 0 3px rgba(255,122,26,.15)}.iconbtn:active{transform:scale(.93)}.iconbtn.off{opacity:.55}
+.nav,.tools{display:flex;gap:8px;max-width:980px;margin:8px auto 0}
+.nav button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--surf);color:var(--mut);font-weight:800;font-size:14px;cursor:pointer;transition:.18s}
+.nav button.on{background:linear-gradient(120deg,var(--copper),var(--flame));color:#170c03;border-color:transparent;box-shadow:0 4px 18px rgba(255,122,26,.35)}
+.tools button{flex:1;min-height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--surf);color:var(--mut);font-weight:700;font-size:12.5px;cursor:pointer}
+.tools button:hover,.nav button:not(.on):hover{color:var(--txt);border-color:var(--copper)}
+.tools button.install{border-color:var(--spirit);color:var(--spirit)}
+.card{background:linear-gradient(135deg,var(--surf),var(--surf2));border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:13px;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font-size:12px;color:var(--flame);text-transform:uppercase;letter-spacing:.1em;font-weight:800;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+h2 .sp{flex:1}h3{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;font-weight:800;margin:14px 0 8px}
+.sub{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:5px;flex:1;min-width:128px}
+.f label{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+input[type=number],input[type=text],select{background:var(--over);color:var(--txt);border:1px solid var(--line2);border-radius:9px;padding:10px;font-size:15px;font-family:var(--mono);outline:none;width:100%;min-height:46px;color-scheme:dark;transition:.15s}
+[data-theme="light"] input,[data-theme="light"] select{color-scheme:light}
+input:focus,select:focus{border-color:var(--copper);box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+input::placeholder{color:var(--dim)}
+button{border:1px solid var(--line2);background:var(--over);color:var(--txt);border-radius:10px;padding:10px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;min-height:46px;font-family:var(--sans)}
+button:hover{filter:brightness(1.15)}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.pri{background:linear-gradient(120deg,var(--copper),var(--flame));color:#170c03;border:0;font-weight:800;box-shadow:0 4px 16px rgba(255,122,26,.3)}
+button.grn{background:linear-gradient(120deg,#1db866,var(--spirit));color:#04140a;border:0;font-weight:800;box-shadow:0 4px 16px rgba(61,220,132,.25)}
+button.ghost{background:var(--surf)}button.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line2))}
+.hide{display:none!important}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:6px;background:linear-gradient(90deg,var(--copper),var(--flame));border:1px solid var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-8px;background:radial-gradient(circle at 35% 30%,#fff,var(--gold));border:2px solid var(--copper);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-track{height:7px;border-radius:6px;background:linear-gradient(90deg,var(--copper),var(--flame))}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold);border:2px solid var(--copper)}
+.rlabel{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.rlabel b{font-family:var(--mono);color:var(--gold);font-size:12px}
+.tgl{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;min-height:44px}.tgl input{display:none}
+.tgl .tr{width:46px;height:26px;border-radius:999px;background:var(--over2);border:1px solid var(--line2);position:relative;transition:.2s;flex:none}
+.tgl .tr::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:.2s}
+.tgl input:checked+.tr{background:linear-gradient(90deg,var(--copper),var(--flame));border-color:transparent}
+.tgl input:checked+.tr::after{left:22px;background:#fff}.tgl span{font-size:12.5px;color:var(--mut)}
+.banner{display:none;padding:18px 20px;border-radius:var(--r);margin-bottom:13px;text-align:center;border:2px solid;font-weight:800;font-size:19px;cursor:pointer;animation:pulse 2.2s ease-in-out infinite;box-shadow:var(--shadow)}
+.banner.on{display:block}.banner small{display:block;font-size:12.5px;font-weight:500;margin-top:7px;color:var(--mut)}
+.banner .ack{display:inline-block;margin-top:8px;font-size:10.5px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.banner.he{background:linear-gradient(120deg,rgba(255,59,48,.20),rgba(255,59,48,.05));border-color:var(--ember);color:#ff8a7a}
+.banner.bo{background:linear-gradient(120deg,rgba(61,220,132,.16),rgba(61,220,132,.04));border-color:var(--spirit);color:var(--spirit)}
+.banner.ta{background:linear-gradient(120deg,rgba(255,176,32,.20),rgba(255,176,32,.05));border-color:var(--flame);color:var(--flame)}
+.banner.st{background:linear-gradient(120deg,rgba(192,132,252,.20),rgba(192,132,252,.05));border-color:var(--tails);color:var(--tails)}
+[data-theme="light"] .banner.he{color:var(--ember)}
+@keyframes pulse{50%{opacity:.78}}
+.strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:13px}
+.strip .s_chip{flex:1;min-width:96px;background:var(--over);border:1px solid var(--line2);border-radius:10px;padding:7px 11px}
+.strip .s_chip .l{display:block;font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.strip .s_chip b{font-family:var(--mono);font-size:16px;color:var(--gold)}
+.strip button{min-height:40px;padding:6px 13px;font-size:12px;margin-left:auto}
+.sgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+@media(max-width:720px){.sgrid{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--c,var(--copper));opacity:.85}
+.stat .l{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.stat .v{font-family:var(--mono);font-size:26px;font-weight:800;color:var(--c,var(--txt));line-height:1.15;margin-top:4px}
+.stat .v small{font-size:13px;color:var(--mut);font-weight:500}.stat .s{font-size:11px;color:var(--dim);font-family:var(--mono);margin-top:3px}.stat.big .v{font-size:32px}
+.pbar{height:15px;border-radius:8px;background:var(--over);overflow:hidden;border:1px solid var(--line);margin:8px 0 4px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--spirit),var(--flame),var(--copper));transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px rgba(255,176,32,.5)}
+.pbar-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);font-family:var(--mono)}
+.info{background:var(--surf);border-left:4px solid var(--info);border-radius:9px;padding:10px 14px;font-size:12.5px;color:var(--mut);margin:10px 0}.info b{color:var(--txt)}.info.ok{border-left-color:var(--ok)}.info.warn{border-left-color:var(--warn)}
+.warnbox{background:var(--surf);border-left:4px solid var(--warn);border-radius:9px;padding:10px 14px;font-size:12.5px;color:var(--mut);margin:10px 0}.warnbox b{color:var(--txt)}.warnbox.ok{border-left-color:var(--ok)}.warnbox.stop{border-left-color:var(--bad)}
+.note{border-radius:11px;padding:11px 14px;margin-bottom:12px;font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note.demo{background:rgba(34,211,238,.10);border:1px solid var(--vapor);color:var(--vapor)}
+.note.store{background:rgba(255,176,32,.10);border:1px solid var(--flame);color:var(--flame)}
+.note button{min-height:36px;padding:6px 12px;font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs button{flex:1;min-width:90px}
+.tabs button.on{background:linear-gradient(120deg,var(--copper),var(--flame));color:#170c03;border:0;font-weight:800}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;font-size:11.5px;font-family:var(--mono)}
+.legend .li{display:flex;align-items:center;gap:6px;color:var(--mut)}.legend .sw{width:16px;height:4px;border-radius:2px}
+.legend .sw.dash{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important;height:3px}.legend b{color:var(--txt)}
+canvas{display:block;width:100%;height:230px;background:var(--chartbg);border-radius:11px;border:1px solid var(--line)}
+.jwrap{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--over);color:var(--flame);text-transform:uppercase;font-size:10px;letter-spacing:.06em;position:sticky;top:0;z-index:2}
+td.m{font-family:var(--mono);color:var(--info)}td.sts{font-weight:800;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em}
+tr.he td{background:rgba(255,59,48,.06)}tr.he td.sts{color:#ff8a7a}tr.bo td{background:rgba(61,220,132,.05)}tr.bo td.sts{color:var(--spirit)}
+tr.ta td{background:rgba(255,176,32,.07)}tr.ta td.sts{color:var(--flame)}tr.st td{background:rgba(192,132,252,.07)}tr.st td.sts{color:var(--tails)}
+[data-theme="light"] tr.he td.sts{color:var(--ember)}
+td .del{min-height:32px;padding:3px 9px;font-size:12px;border-radius:8px}
+.empty{padding:22px;text-align:center;color:var(--dim);font-size:12.5px}
+.mstrip{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.mstrip .chip{flex:1;min-width:100px;background:var(--surf);border:1px solid var(--line);border-radius:11px;padding:9px 12px;text-align:center}
+.mstrip .chip .l{font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.mstrip .chip .v{font-family:var(--mono);font-size:19px;font-weight:800;margin-top:2px}
+.mform .f{min-width:100%;margin-bottom:11px}.mform input{font-size:20px;min-height:56px;padding:13px}
+.mform .big{width:100%;min-height:62px;font-size:16px;margin-top:6px}.mform .duo{display:flex;gap:10px}.mform .duo .f{min-width:0}
+.recent{margin-top:15px}.recent h3{margin-top:0}
+.rrow{display:flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-bottom:7px;font-family:var(--mono);font-size:12.5px;animation:flash .8s ease}
+@keyframes flash{0%{background:rgba(61,220,132,.22);border-color:var(--spirit)}100%{}}
+.rrow .n{color:var(--dim);width:26px;flex:none}.rrow .abv{font-weight:800;font-size:15px;color:var(--spirit);width:52px;flex:none}
+.rrow .tt{color:var(--mut);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow .ph{font-size:9.5px;font-weight:800;letter-spacing:.07em;padding:3px 8px;border-radius:999px;text-transform:uppercase;flex:none}
+.rrow .ph.he{color:#ff8a7a;background:rgba(255,59,48,.14)}.rrow .ph.bo{color:var(--spirit);background:rgba(61,220,132,.12)}
+.rrow .ph.ta{color:var(--flame);background:rgba(255,176,32,.14)}.rrow .ph.st{color:var(--tails);background:rgba(192,132,252,.14)}
+[data-theme="light"] .rrow .ph.he{color:var(--ember)}
+.gate{background:rgba(255,176,32,.09);border:1px solid var(--flame);border-radius:12px;padding:16px;text-align:center;margin-bottom:13px}
+.gate p{color:var(--mut);font-size:13px;margin-bottom:11px}
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px;background:rgba(5,3,1,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.modal.on{display:grid}
+.modal .box{width:100%;max-width:660px;max-height:88vh;overflow:auto;background:linear-gradient(135deg,var(--surf),var(--surf2));border:1px solid var(--line2);border-radius:16px;padding:16px;box-shadow:var(--shadow);animation:rise .3s cubic-bezier(.2,.7,.2,1)}
+.modal .x{width:38px;height:38px;min-height:38px;border-radius:10px;font-size:15px;flex:none}
+.btngrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}@media(max-width:480px){.btngrid{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;margin:6px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 34px;font-size:13px;color:var(--mut)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:linear-gradient(120deg,var(--copper),var(--flame));color:#170c03;font-weight:800;font-size:13px;display:grid;place-items:center}
+.steps li b{color:var(--txt)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);z-index:100;background:var(--over);border:1px solid var(--copper);border-radius:12px;padding:11px 18px;font-size:13.5px;opacity:0;transition:.3s cubic-bezier(.2,.7,.2,1);box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;max-width:92%}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}#toast button{min-height:34px;padding:5px 12px;font-size:12px}
+details.adv{border:1px solid var(--line);border-radius:11px;padding:0 13px;margin-top:12px;background:var(--surf)}
+details.adv summary{cursor:pointer;padding:12px 0;font-size:12px;font-weight:800;color:var(--flame);text-transform:uppercase;letter-spacing:.08em;list-style:none;display:flex;align-items:center;gap:8px}
+details.adv summary::before{content:"▸";transition:.2s;color:var(--copper)}details.adv[open] summary::before{transform:rotate(90deg)}
+details.adv .inner{padding:4px 0 14px}
+.calread{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.calread .cr{flex:1;min-width:130px;background:var(--over);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-family:var(--mono);font-size:12px}
+.calread .cr b{display:block;font-size:16px;margin-top:2px}.calread .cr.good b{color:var(--ok)}.calread .cr.warn b{color:var(--warn)}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:11px;align-items:flex-end}.quick .f{min-width:110px}
+.quick .out{font-family:var(--mono);font-size:15px;font-weight:800;color:var(--gold);padding:10px 0}
+footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);font-size:11px}
+@media(max-width:560px){.brand small{display:none}.htimer{font-size:12px}.stat .v{font-size:22px}.stat.big .v{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,.nav,.tools,.tabs,#toast,button,.note,.modal{display:none!important}.card{box-shadow:none;border:1px solid #bbb}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand"><span class="dot"></span>Перегон <small>прямоток · v12</small></div>
+    <div class="hspace"></div>
+    <span class="pill" id="hdrPhase" data-p="0">—</span>
+    <span class="htimer" id="hdrTimer">00:00:00</span>
+    <button class="iconbtn" id="btnSound" title="Звук">🔔</button>
+    <button class="iconbtn" id="btnTheme" title="Тема">☀️</button>
+  </div>
+  <div class="nav">
+    <button class="on" id="navStatus">📊 Статус</button>
+    <button id="navMeasure">📝 Замер</button>
+  </div>
+  <div class="tools">
+    <button id="btnOpenCal">🌡 Первые капли</button>
+    <button id="btnOpenSettings">⚙️ Настройки</button>
+    <button class="install" id="btnInstallApp">📲 Установить</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="note demo hide" id="demoNote"><span>🧪 <b>Демо-перегон</b> — пример данных.</span><button class="pri" id="btnDemoExit">▶ Начать мой перегон</button></div>
+  <div class="note store hide" id="storeNote"><span>⚠️ Браузер не даёт сохранять данные (content://). Установите приложение (📲) или делайте JSON-экспорт.</span><button class="ghost" id="btnStoreJson">💾 JSON</button></div>
+
+  <div class="banner" id="banner" role="status" aria-live="polite">
+    <div id="bannerTitle">—</div><small id="bannerHint"></small>
+    <span class="ack" id="bannerAck">нажмите баннер — выключить повтор сигнала</span>
+  </div>
+
+  <div id="pageStatus">
+    <div class="strip">
+      <div class="s_chip"><span class="l">T куба · первые капли</span><b id="csT1">—</b></div>
+      <div class="s_chip"><span class="l">T пара · первые капли</span><b id="csT2">—</b></div>
+      <div class="s_chip"><span class="l">ABV первых капель</span><b id="csAbv">—</b></div>
+      <span class="pill" id="csState" style="font-size:10px">не задана</span>
+      <button class="ghost" id="btnStripEdit">✎ Изменить</button>
+    </div>
+
+    <div class="card" id="setupCard">
+      <h2>1 · Параметры партии</h2>
+      <div class="row">
+        <div class="f"><label>Объём браги, л</label><input type="number" id="pV" value="50" step="0.5" min="1" inputmode="decimal"></div>
+        <div class="f"><label>Крепость браги, %</label><input type="number" id="pAbv" value="13" step="0.5" min="0.5" max="25" inputmode="decimal"></div>
+        <div class="f"><label>КПД отбора, %</label><input type="number" id="pYield" value="88" step="1" min="50" max="98" inputmode="numeric"></div>
+        <div class="f"><label>Скорость тела, л/ч</label><input type="number" id="pRate" value="2" step="0.1" min="0.1" inputmode="decimal"></div>
+      </div>
+      <details class="adv">
+        <summary>Расширенные пороги</summary>
+        <div class="inner">
+          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Головы, % от АС</span><b id="vHeadsPct">4%</b></div><input type="range" id="aHeadsPct" min="0" max="8" step="0.5" value="4"></div>
+          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Хвосты при ABV ≤</span><b id="vTailsAbv">22%</b></div><input type="range" id="aTailsAbv" min="12" max="40" step="1" value="22"></div>
+          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Стоп при ABV ≤ (главный)</span><b id="vStopAbv">12%</b></div><input type="range" id="aStopAbv" min="5" max="20" step="1" value="12"></div>
+          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>T куба привед. · предупреждение, °C</span><b id="vStopT">98.0</b></div><input type="range" id="aStopT" min="96" max="100" step="0.5" value="98"></div>
+          <div class="row">
+            <div class="f"><label>Порог голов ABV &gt;</label><input type="number" id="aHeadsAbv" value="55" min="40" max="75" inputmode="numeric"></div>
+            <div class="f"><label>Скорость голов, л/ч</label><input type="number" id="aHeadsRate" value="0.3" step="0.1" min="0.05" inputmode="decimal"></div>
+          </div>
+          <label class="tgl" style="margin-top:8px"><input type="checkbox" id="aTailsBack"><span class="tr"></span><span>Хвосты верну в следующий перегон</span></label>
+          <div class="info" id="thrWarn" style="margin-bottom:0">Порядок: стоп &lt; хвосты &lt; порог голов.</div>
+        </div>
+      </details>
+      <div class="info" id="calcInfo">—</div>
+      <button class="pri" id="btnStart" style="width:100%;min-height:58px;font-size:15px">▶ ПЕРВЫЕ КАПЛИ · СТАРТ</button>
+    </div>
+
+    <div class="card hide" id="statusCard">
+      <h2>2 · Статус перегона <span class="sp"></span><button class="pri" id="btnQuickMeasure" style="min-height:38px;padding:6px 14px;font-size:12px">＋ Замер</button></h2>
+      <div class="sgrid">
+        <div class="stat big" style="--c:var(--copper)"><div class="l">Состояние</div><div class="v" id="stateBig">—</div><div class="s" id="stateHint">—</div></div>
+        <div class="stat" style="--c:var(--spirit)"><div class="l">ABV струи</div><div class="v" id="abvNow">—</div><div class="s">ареометр · 20 °C</div></div>
+        <div class="stat" style="--c:var(--flame)"><div class="l">T куба привед.</div><div class="v" id="tCubeNow">—</div><div class="s" id="tCubeRaw">—</div></div>
+        <div class="stat" style="--c:var(--vapor)"><div class="l">T пара привед.</div><div class="v" id="tVaporNow">—</div><div class="s" id="tVaporRaw">—</div></div>
+      </div>
+      <div class="warnbox hide" id="tWarnBox"></div>
+      <div style="margin-top:14px">
+        <div style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;font-weight:700">Накоплено АС: <span id="acNow" style="color:var(--gold)">0.00</span> из <span id="acTotal">0.00</span> л</div>
+        <div class="pbar"><i id="pbarFill"></i></div>
+        <div class="pbar-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+      <div class="sgrid" style="margin-top:14px;grid-template-columns:1fr 1fr 1fr 1fr">
+        <div class="stat" style="--c:var(--tails)"><div class="l">Осталось извлечь</div><div class="v" id="acLeft">—</div><div class="s">л АС по плану</div></div>
+        <div class="stat" style="--c:var(--gold)"><div class="l">Доход / затрата</div><div class="v" id="ratioNow">—</div><div class="s" id="rateNow">—</div></div>
+        <div class="stat" style="--c:var(--vapor)"><div class="l">Собрано жидкости</div><div class="v" id="volNow">—</div><div class="s">л всего</div></div>
+        <div class="stat" style="--c:var(--info)"><div class="l">До предупр. по T</div><div class="v" id="tLeft">—</div><div class="s">°C привед.</div></div>
+      </div>
+      <div class="warnbox" id="econWarn">—</div>
+    </div>
+
+    <div class="card hide" id="logCard">
+      <h2>3 · Журнал и графики</h2>
+      <div class="tabs">
+        <button class="on" data-tab="temp">🌡 Температура</button>
+        <button data-tab="abv">🍸 Крепость</button>
+        <button data-tab="tbl">📋 Таблица</button>
+      </div>
+      <div id="wrapTemp">
+        <div class="legend">
+          <span class="li"><span class="sw" style="background:var(--copper)"></span>T куба <b id="lgCube">—</b></span>
+          <span class="li"><span class="sw" style="background:var(--vapor)"></span>T пара <b id="lgVapor">—</b></span>
+          <span class="li" style="color:var(--bad)"><span class="sw dash"></span>предупр. <b id="lgStopT">98°</b></span>
+        </div>
+        <canvas id="cvTemp"></canvas>
+        <div class="info" style="margin-bottom:0">Приведённые температуры. Ось X — время от первых капель, мин.</div>
+      </div>
+      <div id="wrapAbv" class="hide">
+        <div class="legend">
+          <span class="li"><span class="sw" style="background:var(--spirit)"></span>ABV струи <b id="lgAbv">—</b></span>
+          <span class="li" style="color:var(--flame)"><span class="sw dash"></span>хвосты <b id="lgTails">22%</b></span>
+          <span class="li" style="color:var(--tails)"><span class="sw dash"></span>стоп <b id="lgStopA">12%</b></span>
+        </div>
+        <canvas id="cvAbv"></canvas>
+        <div class="info" style="margin-bottom:0">Крепость струи по ареометру (проба 20 °C). Ось X — время, мин.</div>
+      </div>
+      <div id="wrapTbl" class="hide">
+        <div class="jwrap"><table>
+          <thead><tr><th>#</th><th>Время</th><th>ABV</th><th>T куба→прив.</th><th>T пара→прив.</th><th>Объём</th><th>АС накоп.</th><th>Статус</th><th></th></tr></thead>
+          <tbody id="journal"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Шпаргалка</h2>
+      <div class="info"><b>Головы:</b> ~<span id="chHeads">4</span>% от АС (≈ <span id="chHeadsMl">—</span> мл жидкости). Отбросить покапельно.</div>
+      <div class="info" style="border-left-color:var(--spirit)"><b>Тело:</b> от порога голов до ABV ≤ <span id="chTails">22</span>%.</div>
+      <div class="warnbox"><b>→ Хвосты:</b> ABV ≤ <span id="chTails2">22</span>%. Смените ёмкость.</div>
+      <div class="warnbox stop"><b>Стоп:</b> ABV ≤ <span id="chStopA">12</span>% (главный прибор — ареометр). Высокая приведённая T куба — только предупреждение, не автостоп.</div>
+      <div class="info" style="margin-bottom:0"><b>Фазы не откатываются.</b> Ошиблись — удалите замер ✕. Объём: «с прошлого» или «всего с начала».</div>
+    </div>
+  </div>
+
+  <div id="pageMeasure" class="hide">
+    <div class="mstrip">
+      <div class="chip"><div class="l">Фаза</div><div class="v" id="mPhase" style="color:var(--copper)">—</div></div>
+      <div class="chip"><div class="l">ABV</div><div class="v" id="mAbvNow" style="color:var(--spirit)">—</div></div>
+      <div class="chip"><div class="l">АС накоп.</div><div class="v" id="mAcNow" style="color:var(--gold)">—</div></div>
+      <div class="chip"><div class="l">Прошло</div><div class="v" id="mTimer" style="color:var(--vapor)">—</div></div>
+    </div>
+    <div class="gate hide" id="mGate"><p id="mGateText">Перегон ещё не запущен.</p><button class="pri" id="btnGoStart">▶ К запуску перегона</button></div>
+    <div class="card mform">
+      <h2>📝 Записать замер</h2>
+      <div class="duo">
+        <div class="f"><label>T куба, °C (по прибору)</label><input type="number" id="mT1" step="0.1" min="0" max="110" placeholder="90.2" inputmode="decimal"></div>
+        <div class="f"><label>T пара, °C (по прибору)</label><input type="number" id="mT2" step="0.1" min="0" max="110" placeholder="85.0" inputmode="decimal"></div>
+      </div>
+      <div class="f"><label>ABV струи, % — главный прибор</label><input type="number" id="mAbv" step="0.5" min="0" max="96" placeholder="60" inputmode="decimal"></div>
+      <div class="duo">
+        <div class="f"><label>Объём, мл</label><input type="number" id="mVol" step="10" min="0" placeholder="пусто = оценка" inputmode="numeric"></div>
+        <div class="f"><label>Объём введён как</label><select id="mVolMode"><option value="total">всего с начала</option><option value="interval">с прошлого замера</option></select></div>
+      </div>
+      <div class="duo">
+        <div class="f"><label>Давление сейчас</label><input type="number" id="mP" step="1" min="400" max="1100" placeholder="748" inputmode="decimal"></div>
+        <div class="f"><label>Комментарий</label><input type="text" id="mNote" placeholder="необязательно" maxlength="120"></div>
+      </div>
+      <button class="grn big" id="btnAdd">✓ ЗАПИСАТЬ ЗАМЕР</button>
+      <div class="info" style="margin-bottom:0">Ареометр градуирован на 20 °C — горячую струю остудите. <b>«Всего с начала»</b> — накопленный литраж (программа сама вычтет прошлое). «С прошлого» — только новый интервал.</div>
+      <div class="recent"><h3>Последние замеры</h3><div id="recentList"><div class="empty">замеров пока нет</div></div></div>
+    </div>
+  </div>
+
+  <footer>Перегон · прямоток v12 · PWA — устанавливается на Android как приложение, работает офлайн.</footer>
+</div>
+
+<div class="modal" id="calModal" role="dialog" aria-modal="true" aria-label="Калибровка первых капель">
+  <div class="box">
+    <h2>🌡 Первые капли · калибровка <span class="sp"></span><button class="ghost x" id="calModalClose" title="Закрыть">✕</button></h2>
+    <div class="sub">Введите показания обоих градусников в момент первых капель. Программа вычислит поправку каждого и применит её ко всем замерам. <b>Пар в царге обычно читает на 5–15° ниже кипения — это нормально.</b> Поправка влияет только на отображение и предупреждение по T; стоп — по ареометру.</div>
+    <div class="row">
+      <div class="f"><label>T куба при первых каплях, °C</label><input type="number" id="cT1" step="0.1" min="0" max="110" placeholder="89.5" inputmode="decimal"></div>
+      <div class="f"><label>T пара при первых каплях, °C</label><input type="number" id="cT2" step="0.1" min="0" max="110" placeholder="74.2" inputmode="decimal"></div>
+      <div class="f"><label>ABV первых капель, %</label><input type="number" id="cFirstAbv" step="1" min="20" max="96" value="62" inputmode="numeric"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="f"><label>Давление при первых каплях</label><input type="number" id="cP" step="1" min="400" max="1100" value="748" inputmode="decimal"></div>
+      <div class="f" style="max-width:130px"><label>Единицы</label><select id="cPUnit"><option value="mm">мм рт. ст.</option><option value="hpa">гПа</option></select></div>
+      <div class="f"><label>Высота, м (если давление из погоды)</label><input type="number" id="cAlt" step="10" min="0" max="4000" value="0" inputmode="numeric"></div>
+    </div>
+    <div class="calread" id="calRead"></div>
+    <div class="quick">
+      <div class="f"><label>Проверить T куба сейчас</label><input type="number" id="qcT1" step="0.1" placeholder="90.2" inputmode="decimal"></div>
+      <div class="out" id="qcOut1">—</div>
+      <div class="f"><label>Проверить T пара сейчас</label><input type="number" id="qcT2" step="0.1" placeholder="85.0" inputmode="decimal"></div>
+      <div class="out" id="qcOut2">—</div>
+    </div>
+    <div class="row" style="margin-top:11px">
+      <button class="grn" id="btnCal" style="flex:1">✓ Применить и закрыть</button>
+      <button class="ghost" id="btnCalClear">Сбросить</button>
+    </div>
+    <div class="info" id="calHint" style="margin-bottom:0">Введите показания при первых каплях и нажмите «Применить». Можно применить даже с одним градусником.</div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-label="Настройки">
+  <div class="box">
+    <h2>⚙️ Настройки <span class="sp"></span><button class="ghost x" id="settingsClose" title="Закрыть">✕</button></h2>
+    <h3 style="margin-top:0">Экономика перегона</h3>
+    <div class="row">
+      <div class="f"><label>Мощность ТЭН, кВт</label><input type="number" id="pKw" value="3.5" step="0.1" min="0.1" inputmode="decimal"></div>
+      <div class="f"><label>Тариф, ₽/кВт·ч</label><input type="number" id="pTariff" value="6" step="0.1" min="0" inputmode="decimal"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="f"><label>Цена 1 л АС, ₽</label><input type="number" id="pAcPrice" value="250" step="10" min="0" inputmode="numeric"></div>
+      <div class="f"><label>Вода, ₽/час</label><input type="number" id="pWater" value="0" step="1" min="0" inputmode="numeric"></div>
+    </div>
+    <div class="info">Определяют отношение доход/затрата и подсказку «стоп по экономике». Применяются сразу.</div>
+    <h3>Данные · экспорт и импорт</h3>
+    <div class="btngrid">
+      <button class="ghost" id="btnCsv">⬇ Экспорт CSV</button>
+      <button class="ghost" id="btnJson">💾 Экспорт JSON</button>
+      <button class="ghost" id="btnImpJson">📂 Импорт JSON</button>
+      <button class="ghost" id="btnImpCsv">📂 Импорт CSV</button>
+    </div>
+    <div class="info">JSON — полная копия перегона. Переносите им данные между версиями и устройствами.</div>
+    <h3>Опасная зона</h3>
+    <button class="danger" id="btnReset" style="width:100%">Сброс всего</button>
+  </div>
+</div>
+
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-label="Установка на Android">
+  <div class="box">
+    <h2>📲 Установить как приложение <span class="sp"></span><button class="ghost x" id="installClose" title="Закрыть">✕</button></h2>
+    <div class="sub" id="installState">Проверяем окружение…</div>
+    <button class="grn" id="btnInstallNow" style="width:100%;min-height:56px;font-size:15px">📲 Установить приложение</button>
+    <h3>Если кнопка не активна — вручную</h3>
+    <ol class="steps">
+      <li>Откройте эту страницу по <b>https</b> (не как локальный файл). Бесплатно: загрузите папку с файлами на <b>tiiny.host</b>, <b>Netlify</b> или <b>GitHub Pages</b>.</li>
+      <li>В Chrome / Brave на Android нажмите меню <b>⋮</b> → <b>«Установить приложение»</b> / «Добавить на главный экран».</li>
+      <li>Запускайте с иконки <b>«Перегон»</b>: полный экран, данные сохраняются постоянно, интернет не нужен.</li>
+    </ol>
+    <div class="info">Локальный файл (content://) браузер считает «одноразовым» — поэтому данные там теряются. Установленное приложение имеет постоянное хранилище. Нужен именно .apk — оберните эту же папку в WebView (Capacitor / website→apk).</div>
+  </div>
+</div>
+
+<div id="toast"><span id="toastMsg"></span><button class="ghost hide" id="toastUndo">Отменить</button></div>
+<input type="file" id="fileInput" accept=".json,.csv,application/json,text/csv" class="hide">
+
+<script>
+"use strict";
+if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.moveTo(x,y);this.lineTo(x+w,y);this.lineTo(x+w,y+h);this.lineTo(x,y+h);this.closePath();return this;};}
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const num=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:null;};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(v,d=2)=>v==null||!isFinite(v)?"—":Number(v).toFixed(d).replace(".",",");
+const sgn=v=>(v>0?"+":"")+fmt(v,1);
+const fmtT=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const KEY="rect_run_v12";
+const OLD_KEYS=["rect_run_v11","rect_run_v10","rect_run_v9","rect_run_v8","rect_run_v7","rect_run_v6","rect_run_v5","rect_run_v1","rect_run","peregon_run"];
+let storageOK=false;try{localStorage.setItem("__p","1");localStorage.removeItem("__p");storageOK=true;}catch(e){}
+function defaultState(){return{running:false,demo:false,t0:null,measurements:[],volMode:"total",
+ settings:{V:50,abv:13,yield:88,rate:2,kw:3.5,tariff:6,acPrice:250,water:0,headsPct:4,headsAbv:55,headsRate:0.3,tailsAbv:22,stopAbv:12,stopT:98,tailsBack:false,sound:true,theme:"dark"},
+ cal:{t1:null,t2:null,firstAbv:62,p:748,unit:"mm",alt:0,applied:false}};}
+let S=defaultState(),undoBuf=null;
+function save(){if(!storageOK)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function migrate(o){const d=defaultState();if(!o||typeof o!=="object")return d;
+ d.running=!!o.running;d.demo=!!o.demo;d.t0=o.t0||null;d.volMode=o.volMode==="interval"?"interval":"total";
+ d.measurements=Array.isArray(o.measurements)?o.measurements.filter(m=>m&&isFinite(m.t)).map(m=>({t:+m.t,t1:num(m.t1)??0,t2:num(m.t2)??0,abv:clamp(num(m.abv)??0,0,96),vol_ml:Math.max(0,num(m.vol_ml)??0),vol_est:!!m.vol_est,p:num(m.p),note:String(m.note||"").slice(0,120)})):[];
+ const os=o.settings||{};
+ d.settings={...d.settings,V:num(os.V)??50,abv:num(os.abv)??13,yield:clamp(num(os.yield??os.kpd)??88,50,98),rate:Math.max(.1,num(os.rate)??2),kw:num(os.kw)??3.5,tariff:num(os.tariff??os.price)??6,acPrice:num(os.acPrice)??250,water:num(os.water)??0,headsPct:clamp(num(os.headsPct)??4,0,8),headsAbv:clamp(num(os.headsAbv)??55,40,75),headsRate:Math.max(.05,num(os.headsRate)??0.3),tailsAbv:clamp(num(os.tailsAbv)??22,12,40),stopAbv:clamp(num(os.stopAbv)??12,5,20),stopT:clamp(num(os.stopT)??98,96,100),tailsBack:!!os.tailsBack,sound:os.sound!==false,theme:os.theme==="light"?"light":"dark"};
+ const oc=o.calibration||o.cal||{};
+ d.cal={t1:num(oc.t1??oc.tCubeFirst),t2:num(oc.t2??oc.tVaporFirst),firstAbv:clamp(num(oc.firstAbv)??62,20,96),p:num(oc.p??oc.pressure)??748,unit:oc.unit==="hpa"?"hpa":"mm",alt:Math.max(0,num(oc.alt)??0),applied:!!(oc.applied||oc.tCubeFirst||oc.t1)};
+ return d;}
+function loadBest(){if(!storageOK)return false;let best=null,bs=-1;
+ for(const k of [KEY,...OLD_KEYS]){try{const raw=localStorage.getItem(k);if(!raw)continue;const o=JSON.parse(raw);const sc=(Array.isArray(o.measurements)?o.measurements.length:0)*1e12+(o.t0||0);if(sc>bs){bs=sc;best=o;}}catch(e){}}
+ if(best){S=migrate(best);return true;}return false;}
+function pressureMM(){const c=S.cal;let p=c.p??748;if(c.unit==="hpa")p*=0.750062;if(c.alt>0)p-=c.alt/12;return clamp(p,400,1100);}
+function waterBp(p){return 100+0.036*(p-760);}
+function washBp(p,abv){return waterBp(p)-0.62*abv;}
+const DEW=[[0,100],[10,97.4],[20,95],[30,92.6],[40,90.2],[50,87.8],[60,85.5],[70,83.5],[80,81.5],[90,79.5],[96,78.2]];
+function dewPoint(a){a=clamp(a,0,96);for(let i=1;i<DEW.length;i++){if(a<=DEW[i][0]){const[x,ta]=DEW[i-1],[y,tb]=DEW[i];return ta+(tb-ta)*(a-x)/(y-x);}}return 78.2;}
+function refs(){const p=pressureMM();return{p,water:waterBp(p),wash:washBp(p,S.settings.abv),vapor:dewPoint(S.cal.firstAbv)+(p-760)*0.03};}
+function errCube(){const r=refs();return S.cal.applied&&S.cal.t1!=null?S.cal.t1-r.wash:0;}
+function errVapor(){const r=refs();return S.cal.applied&&S.cal.t2!=null?S.cal.t2-r.vapor:0;}
+function corrT(raw,vapor,pNow){if(raw==null||raw===0)return null;const r=refs();const err=vapor?errVapor():errCube();let p=pNow!=null?pNow:r.p;if(S.cal.unit==="hpa"&&pNow!=null)p=pNow*0.750062;return raw-err-0.036*(p-r.p);}
+const acPlan=()=>S.settings.V*S.settings.abv/100*S.settings.yield/100;
+function acCollected(){let a=0;for(const m of S.measurements)a+=m.vol_ml/1000*m.abv/100;return a;}
+function volTotal(){let v=0;for(const m of S.measurements)v+=m.vol_ml;return v;}
+const last=()=>S.measurements.length?S.measurements[S.measurements.length-1]:null;
+function phaseAt(m,acBefore){const st=S.settings;const ht=acPlan()*st.headsPct/100;
+ if(m.abv<=st.stopAbv)return 4;if(m.abv<=st.tailsAbv)return 3;if(m.abv>st.headsAbv&&acBefore<ht)return 1;return 2;}
+function computePhases(){let ac=0,latch=0;const list=[];for(const m of S.measurements){const p=phaseAt(m,ac);latch=Math.max(latch,p);list.push({p,latch});ac+=m.vol_ml/1000*m.abv/100;}return{list,latch};}
+function economy(){const st=S.settings,cost=st.kw*st.tariff+st.water;const n=S.measurements.length;if(n<1)return{cost,ratio:null,real:false};
+ const m=S.measurements[n-1],prev=n>=2?S.measurements[n-2]:null;const dt=prev?(m.t-prev.t)/1000:(m.t-(S.t0||m.t))/1000;
+ if(dt<20||!m.vol_ml)return{cost,ratio:null,real:false};
+ const rate=m.vol_ml/1000/(dt/3600),acRate=rate*m.abv/100,income=acRate*st.acPrice;
+ return{cost,income,rate,acRate,ratio:cost>0.01?income/cost:null,real:!m.vol_est,dt};}
+let audioCtx=null,lastAnnounced=0,ackPhase=0;
+function ensureAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();}catch(e){}}
+function beep(f,t0,dur,vol){if(!audioCtx)return;vol=vol||0.16;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type="sine";o.frequency.value=f;const t=audioCtx.currentTime+t0;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.start(t);o.stop(t+dur+0.05);}
+function announce(p){if(!S.settings.sound)return;ensureAudio();if(!audioCtx)return;
+ if(p===1){beep(660,0,.14);beep(660,.2,.14);}else if(p===2){beep(880,0,.2);}else if(p===3){beep(988,0,.13);beep(988,.18,.13);beep(988,.36,.13);}else if(p===4){beep(440,0,.5,.2);beep(330,.55,.5,.2);}
+ try{if(navigator.vibrate)navigator.vibrate(p>=3?[220,110,220,110,220]:[180,90,180]);}catch(e){}}
+const PH={0:{k:"bo",name:"ЖДЁМ"},1:{k:"he",name:"ГОЛОВЫ"},2:{k:"bo",name:"ТЕЛО"},3:{k:"ta",name:"ХВОСТЫ"},4:{k:"st",name:"СТОП"}};
+function recommend(){const m=last();
+ if(!S.running)return{phase:0,...PH[0],title:"Готов к запуску",hint:"Заполните параметры, внесите первые капли и нажмите СТАРТ.",tLevel:0};
+ if(!m)return{phase:0,...PH[0],title:"ЖДЁМ ПЕРВЫЙ ЗАМЕР",hint:"Запишите ABV струи — программа начнёт считать.",tLevel:0};
+ const{latch}=computePhases();const st=S.settings,ec=economy(),ac=acCollected(),left=Math.max(0,acPlan()-ac);
+ const t1=corrT(m.t1,false,m.p);const tLevel=t1==null?0:(t1>=st.stopT?2:(t1>=st.stopT-1.5?1:0));
+ let title,hint,phase=latch;
+ if(latch===4){title="СТОП · ПРЕКРАТИТЕ ПЕРЕГОН";hint=`ABV ${fmt(m.abv,0)}% ≤ ${st.stopAbv}% — идёт вода. Осталось ${fmt(left,2)} л АС по плану.`;}
+ else if(latch===3){title="СМЕНИТЕ ЁМКОСТЬ · ХВОСТЫ";hint=`ABV ${fmt(m.abv,0)}% ≤ ${st.tailsAbv}%. В кубе ещё ~${fmt(left,2)} л АС.${st.tailsBack?" Хвосты вернутся в следующий перегон.":""}`;}
+ else if(latch===1){title="ГОЛОВЫ · ПОКАПЕЛЬНО";hint=`ABV ${fmt(m.abv,0)}%. Отбросьте ~${Math.round(acPlan()*st.headsPct/100/Math.max(.5,m.abv/100)*1000)} мл в отдельную тару.`;}
+ else{title="ТЕЛО · НОРМАЛЬНЫЙ ОТБОР";hint=`ABV ${fmt(m.abv,0)}%. Накоплено ${fmt(ac,2)} из ${fmt(acPlan(),2)} л АС.`;}
+ if(tLevel===2&&latch<4)hint=`⚠️ T куба привед. ${fmt(t1,1)}° ≥ ${fmt(st.stopT,1)}° — куб почти вода. ПРОВЕРЬТЕ АРЕОМЕТРОМ: если ABV низкий — стоп. `+hint;
+ else if(tLevel===1&&latch<3)hint=`T куба привед. ${fmt(t1,1)}° — близко к предупреждению, проверьте ареометром. `+hint;
+ if(ec.real&&ec.ratio!=null&&ec.ratio<1&&latch===3){phase=4;title="СТОП · НЕВЫГОДНО";hint=`Хвосты идут, но доход ${fmt(ec.income,0)} ₽/ч < затрат ${fmt(ec.cost,0)} ₽/ч.`;}
+ return{phase,...PH[phase],title,hint,tLevel};}
+function niceTicks(min,max,n){const span=max-min,step=Math.pow(10,Math.floor(Math.log10(span/n)));const err=span/n/step;const s=err>=7.5?10*step:err>=3.5?5*step:err>=1.5?2*step:step;const t=[];for(let v=Math.ceil(min/s)*s;v<=max+1e-9;v+=s)t.push(+v.toFixed(6));return t;}
+function drawChart(cv,cfg){const rect=cv.getBoundingClientRect();if(rect.width<20||rect.height<20)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(rect.width*dpr);cv.height=Math.round(rect.height*dpr);
+ const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);
+ const padL=42,padR=14,padT=14,padB=26,pw=w-padL-padR,ph=h-padT-padB;
+ const X=v=>padL+clamp(v/cfg.xMax,0,1)*pw,Y=v=>padT+ph-(clamp(v,cfg.yMin,cfg.yMax)-cfg.yMin)/(cfg.yMax-cfg.yMin)*ph;
+ const grid=css("--grid"),dim=css("--dim");ctx.font="10px "+css("--mono");ctx.lineWidth=1;ctx.strokeStyle=grid;ctx.fillStyle=dim;ctx.textAlign="right";ctx.textBaseline="middle";
+ for(const v of niceTicks(cfg.yMin,cfg.yMax,5)){const y=Y(v);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.fillText(cfg.yFmt(v),padL-5,y);}
+ ctx.textAlign="center";ctx.textBaseline="top";
+ for(const v of niceTicks(0,cfg.xMax,6)){const x=X(v);ctx.beginPath();ctx.moveTo(x,padT);ctx.lineTo(x,padT+ph);ctx.stroke();ctx.fillText(String(Math.round(v)),x,h-padB+5);}
+ ctx.fillText(cfg.xLabel,w/2,h-11);
+ for(const t of cfg.thresholds){const y=Y(t.y);ctx.save();ctx.strokeStyle=t.color;ctx.setLineDash([5,4]);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=t.color;ctx.textAlign="left";ctx.textBaseline="bottom";ctx.font="9.5px "+css("--mono");ctx.fillText(t.label,padL+4,y-3);ctx.restore();}
+ for(const s of cfg.series){const pts=s.pts.filter(p=>p[1]!=null&&isFinite(p[1]));if(!pts.length)continue;
+  ctx.save();ctx.strokeStyle=s.color;ctx.lineWidth=2.4;ctx.lineJoin="round";ctx.lineCap="round";ctx.shadowColor=s.color;ctx.shadowBlur=6;
+  ctx.beginPath();pts.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.shadowBlur=0;
+  for(const p of pts){ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),3,0,7);ctx.fill();ctx.strokeStyle=css("--chartbg");ctx.lineWidth=1.2;ctx.stroke();}
+  const lp=pts[pts.length-1],lx=X(lp[0]),ly=Y(lp[1]);const txt=cfg.yFmt(lp[1]);ctx.font="bold 10.5px "+css("--mono");const tw=ctx.measureText(txt).width+10;let bx=lx+8;if(bx+tw>w-padR)bx=lx-tw-8;
+  ctx.fillStyle=css("--over");ctx.strokeStyle=s.color;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(bx,ly-9,tw,18,5);ctx.fill();ctx.stroke();
+  ctx.fillStyle=s.color;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(txt,bx+5,ly);ctx.restore();}
+ if(!cfg.series.some(s=>s.pts.length)){ctx.fillStyle=dim;ctx.font="13px "+css("--sans");ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("замеров нет",w/2,h/2);}}
+let chartSig="",activeTab="temp";
+function renderCharts(force){const sig=JSON.stringify([S.measurements.length,S.measurements.map(m=>m.t+m.abv+m.t1+m.t2+m.vol_ml),S.cal,S.settings.stopT,S.settings.tailsAbv,S.settings.stopAbv,S.settings.theme,activeTab]);
+ if(!force&&sig===chartSig)return;chartSig=sig;
+ const mins=S.measurements.map(m=>(m.t-(S.t0||m.t))/60000);const xMax=Math.max(30,(mins.length?Math.max(...mins):0)*1.08);const st=S.settings;
+ if(activeTab==="temp"){const cube=[],vap=[];S.measurements.forEach((m,i)=>{cube.push([mins[i],corrT(m.t1,false,m.p)]);vap.push([mins[i],corrT(m.t2,true,m.p)]);});
+  drawChart($("cvTemp"),{xMax,yMin:70,yMax:100,xLabel:"время, мин",yFmt:v=>fmt(v,0)+"°",thresholds:[{y:st.stopT,color:css("--bad"),label:"предупр. "+fmt(st.stopT,1)+"°"},{y:st.stopT-1.5,color:css("--flame"),label:"близко"}],series:[{color:css("--copper"),pts:cube},{color:css("--vapor"),pts:vap}]});}
+ else if(activeTab==="abv"){const pts=S.measurements.map((m,i)=>[mins[i],m.abv]);
+  drawChart($("cvAbv"),{xMax,yMin:0,yMax:80,xLabel:"время, мин",yFmt:v=>fmt(v,0)+"%",thresholds:[{y:st.tailsAbv,color:css("--flame"),label:"хвосты "+st.tailsAbv+"%"},{y:st.stopAbv,color:css("--tails"),label:"стоп "+st.stopAbv+"%"}],series:[{color:css("--spirit"),pts}]});}}
+function updateQuick(){const a=num($("qcT1").value),b=num($("qcT2").value);
+ $("qcOut1").textContent=a!=null?"→ "+fmt(corrT(a,false),1)+"°":"—";$("qcOut2").textContent=b!=null?"→ "+fmt(corrT(b,true),1)+"°":"—";}
+function renderCalRead(){const r=refs(),ec=errCube(),ev=errVapor(),c=S.cal,ap=c.applied;
+ $("csT1").textContent=ap&&c.t1!=null?fmt(c.t1,1)+"°":"—";$("csT2").textContent=ap&&c.t2!=null?fmt(c.t2,1)+"°":"—";$("csAbv").textContent=ap?c.firstAbv+"%":"—";
+ $("csState").textContent=ap?"применена":"не задана";$("csState").style.color=ap?"var(--ok)":"var(--dim)";
+ const cr=(l,v,cls)=>`<div class="cr ${cls||""}">${l}<b>${v}</b></div>`;
+ $("calRead").innerHTML=cr("Эталон кипения браги",fmt(r.wash,1)+" °C")+cr("Эталон пара",fmt(r.vapor,1)+" °C")+cr("Поправка T куба",ap&&c.t1!=null?sgn(-ec)+" °C":"—",Math.abs(ec)>5?"warn":"good")+cr("Поправка T пара",ap&&c.t2!=null?sgn(-ev)+" °C":"—","good")+cr("Вода кипит при",fmt(r.water,1)+" °C · "+fmt(r.p,0)+" мм");
+ const h=$("calHint");
+ if(ap&&Math.abs(ec)>5){h.className="info warn";h.innerHTML="Поправка куба &gt; 5° — проверьте крепость браги и ввод. <b>Поправка всё равно применена.</b> Влияет только на предупреждение по T.";}
+ else if(ap){h.className="info ok";h.innerHTML="<b>Поправки учтены.</b> Стоп — по ареометру; T куба — только предупреждение.";}
+ else{h.className="info";h.innerHTML="Введите показания при первых каплях и нажмите «Применить».";}
+ updateQuick();}
+function renderCheat(){const st=S.settings,plan=acPlan();$("chHeads").textContent=st.headsPct;$("chTails").textContent=st.tailsAbv;$("chTails2").textContent=st.tailsAbv;$("chStopA").textContent=st.stopAbv;$("chHeadsMl").textContent=Math.round(plan*st.headsPct/100/0.7*1000);}
+function renderCalcInfo(){const V=num($("pV").value)??S.settings.V,abv=num($("pAbv").value)??S.settings.abv,y=clamp(num($("pYield").value)??S.settings.yield,50,98),price=num($("pAcPrice").value)??S.settings.acPrice;const ac=V*abv/100*y/100;
+ $("calcInfo").innerHTML=`В браге <b>${fmt(V*abv/100,2)} л АС</b>, с КПД ${y}% план <b>${fmt(ac,2)} л</b> (${fmt(ac*price,0)} ₽). Выход при ~42% — <b>${fmt(ac/0.42,1)} л</b>.`;}
+function renderJournal(){const tb=$("journal");if(!S.measurements.length){tb.innerHTML='<tr><td colspan="9" class="empty">замеров пока нет</td></tr>';return;}
+ const{list}=computePhases();let ac=0;
+ tb.innerHTML=S.measurements.map((m,i)=>{ac+=m.vol_ml/1000*m.abv/100;const p=list[i].latch,k=PH[p].k,t=(m.t-(S.t0||m.t))/1000;const t1=corrT(m.t1,false,m.p),t2=corrT(m.t2,true,m.p);
+  return`<tr class="${k}"><td class="m">${i+1}</td><td class="m">${fmtT(t)}</td><td class="m">${fmt(m.abv,0)}%</td><td class="m">${t1!=null?fmt(t1,1)+"°":"—"}</td><td class="m">${t2!=null?fmt(t2,1)+"°":"—"}</td><td class="m">${m.vol_ml?Math.round(m.vol_ml)+(m.vol_est?"*":""):"—"} мл</td><td class="m">${fmt(ac,2)} л</td><td class="sts">${PH[p].name}</td><td><button class="ghost del" data-del="${i}">✕</button></td></tr>`;}).join("");}
+function renderRecent(){const box=$("recentList");if(!S.measurements.length){box.innerHTML='<div class="empty">замеров пока нет</div>';return;}
+ const{list}=computePhases();const idx=S.measurements.map((_,i)=>i).slice(-6).reverse();
+ box.innerHTML=idx.map(i=>{const m=S.measurements[i],p=list[i].latch,k=PH[p].k;const t1=corrT(m.t1,false,m.p);
+  return`<div class="rrow"><span class="n">#${i+1}</span><span class="abv">${fmt(m.abv,0)}%</span><span class="tt">${t1!=null?fmt(t1,1)+"° прив. · ":""}${m.vol_ml?Math.round(m.vol_ml)+" мл · ":""}${fmtT((m.t-(S.t0||m.t))/1000)}${m.note?" · "+esc(m.note):""}</span><span class="ph ${k}">${PH[p].name}</span><button class="ghost del" data-del="${i}">✕</button></div>`;}).join("");}
+function renderMeasurePage(){const r=recommend(),m=last();$("mPhase").textContent=PH[r.phase].name;
+ $("mPhase").style.color=`var(--${r.k==="he"?"ember":r.k==="bo"?"spirit":r.k==="ta"?"flame":"tails"})`;
+ $("mAbvNow").textContent=m?fmt(m.abv,0)+"%":"—";$("mAcNow").textContent=fmt(acCollected(),2);$("mVolMode").value=S.volMode;
+ const gate=!S.running||S.demo;$("mGate").classList.toggle("hide",!gate);
+ $("mGateText").textContent=S.demo?"Это демо-перегон. Начните собственный, чтобы записывать свои замеры.":"Перегон ещё не запущен. Нажмите «Первые капли · СТАРТ» на странице статуса.";
+ $("btnAdd").disabled=gate;["mT1","mT2","mAbv","mVol","mP","mNote","mVolMode"].forEach(id=>$(id).disabled=gate);}
+function render(){const r=recommend(),st=S.settings,m=last();
+ document.documentElement.dataset.theme=st.theme;
+ $("btnTheme").textContent=st.theme==="dark"?"☀️":"🌙";
+ $("btnSound").textContent=st.sound?"🔔":"";$("btnSound").classList.toggle("off",!st.sound);
+ $("hdrPhase").textContent=PH[r.phase].name;$("hdrPhase").dataset.p=r.phase;
+ $("demoNote").classList.toggle("hide",!S.demo);$("storeNote").classList.toggle("hide",storageOK);
+ $("banner").className="banner on "+r.k;$("bannerTitle").textContent=r.title;$("bannerHint").textContent=r.hint;
+ $("bannerAck").style.display=(r.phase>=1&&ackPhase<r.phase)?"":"none";
+ $("setupCard").classList.toggle("hide",S.running);$("statusCard").classList.toggle("hide",!S.running);$("logCard").classList.toggle("hide",!S.running);
+ $("stateBig").textContent=PH[r.phase].name;$("stateHint").textContent=r.title;
+ $("abvNow").innerHTML=m?fmt(m.abv,0)+"<small>%</small>":"—";
+ const t1=m?corrT(m.t1,false,m.p):null,t2=m?corrT(m.t2,true,m.p):null;
+ $("tCubeNow").innerHTML=t1!=null?fmt(t1,1)+"<small>°C</small>":"—";$("tCubeRaw").textContent=m&&m.t1?fmt(m.t1,1)+" по прибору":"—";
+ $("tVaporNow").innerHTML=t2!=null?fmt(t2,1)+"<small>°C</small>":"—";$("tVaporRaw").textContent=m&&m.t2?fmt(m.t2,1)+" по прибору":"—";
+ const tw=$("tWarnBox");
+ if(r.tLevel===2){tw.className="warnbox stop";tw.innerHTML=`<b>T куба привед. ${fmt(t1,1)}° ≥ ${fmt(st.stopT,1)}°.</b> Куб почти вода. Проверьте ареометром: при низком ABV — стоп. Это предупреждение, не автостоп.`;}
+ else if(r.tLevel===1){tw.className="warnbox";tw.innerHTML=`T куба привед. ${fmt(t1,1)}° — близко к порогу предупреждения. Проверьте ареометром.`;}
+ else tw.className="warnbox hide";
+ const ac=acCollected(),plan=acPlan();$("acNow").textContent=fmt(ac,2);$("acTotal").textContent=fmt(plan,2);
+ $("pbarFill").style.width=(plan>0?clamp(100*ac/plan,0,100):0)+"%";
+ $("acLeft").innerHTML=fmt(Math.max(0,plan-ac),2)+"<small> л</small>";$("volNow").innerHTML=fmt(volTotal()/1000,2)+"<small> л</small>";
+ $("tLeft").innerHTML=t1!=null?fmt(Math.max(0,st.stopT-t1),1)+"<small>°C</small>":"—";
+ const ec=economy();$("ratioNow").innerHTML=ec.ratio!=null?fmt(ec.ratio,2)+"<small>×</small>":"—";
+ $("rateNow").textContent=ec.rate!=null?fmt(ec.rate,2)+" л/ч"+(ec.real?"":" · оценка"):"—";
+ const ew=$("econWarn");
+ if(ec.ratio==null){ew.className="warnbox";ew.innerHTML="Экономика появится после замера с объёмом и интервалом ≥ 20 с. Мощность и тариф — в настройках.";}
+ else{ew.className="warnbox "+(ec.ratio<1?"stop":ec.ratio<1.5?"":"ok");ew.innerHTML=`Доход <b>${fmt(ec.income,0)} ₽/ч</b> · Затраты <b>${fmt(ec.cost,0)} ₽/ч</b> · Отношение <b>${fmt(ec.ratio,2)}×</b>${ec.real?"":" (объём оценён)"}`;}
+ $("lgCube").textContent=t1!=null?fmt(t1,1)+"°":"—";$("lgVapor").textContent=t2!=null?fmt(t2,1)+"°":"—";$("lgAbv").textContent=m?fmt(m.abv,0)+"%":"—";
+ $("lgStopT").textContent=fmt(st.stopT,1)+"°";$("lgTails").textContent=st.tailsAbv+"%";$("lgStopA").textContent=st.stopAbv+"%";
+ renderCalRead();renderJournal();renderRecent();renderMeasurePage();renderCheat();renderCalcInfo();renderCharts();
+ if(r.phase>lastAnnounced&&S.running&&!S.demo)announce(r.phase);
+ lastAnnounced=Math.max(lastAnnounced,r.phase);if(r.phase<lastAnnounced)lastAnnounced=r.phase;}
+function toast(msg,undo){const t=$("toast");$("toastMsg").textContent=msg;const u=$("toastUndo");u.classList.toggle("hide",!undo);undoBuf=undo||null;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),undo?6000:2600);}
+function readSetup(){const st=S.settings;st.V=Math.max(1,num($("pV").value)??50);st.abv=clamp(num($("pAbv").value)??13,0.5,25);st.yield=clamp(num($("pYield").value)??88,50,98);st.rate=Math.max(.1,num($("pRate").value)??2);st.kw=Math.max(.1,num($("pKw").value)??3.5);st.tariff=Math.max(0,num($("pTariff").value)??6);st.acPrice=Math.max(0,num($("pAcPrice").value)??250);st.water=Math.max(0,num($("pWater").value)??0);}
+function syncCalInputs(){const c=S.cal;if(c.t1!=null)$("cT1").value=c.t1;if(c.t2!=null)$("cT2").value=c.t2;$("cFirstAbv").value=c.firstAbv;$("cP").value=c.p;$("cPUnit").value=c.unit;$("cAlt").value=c.alt;}
+function applyCal(silent){const c=S.cal;c.t1=num($("cT1").value);c.t2=num($("cT2").value);c.firstAbv=clamp(num($("cFirstAbv").value)??62,20,96);c.p=num($("cP").value)??748;c.unit=$("cPUnit").value;c.alt=Math.max(0,num($("cAlt").value)??0);c.applied=c.t1!=null||c.t2!=null;save();render();
+ if(!silent){closeModal("calModal");toast(Math.abs(errCube())>5?"Поправка куба >5° — проверьте ввод. Калибровка применена ✓":"Калибровка применена ✓");}}
+function startRun(){ensureAudio();readSetup();if(S.demo&&!confirm("Это демо-данные. Начать новый перегон и удалить пример?"))return;
+ S.demo=false;S.running=true;S.t0=Date.now();S.measurements=[];lastAnnounced=0;ackPhase=0;applyCal(true);save();render();setPage("measure");toast("Старт! Записывайте замеры здесь.");}
+function addMeasure(){try{if(!S.running||S.demo){toast("Сначала начните свой перегон.");return;}
+ const abv=num($("mAbv").value);if(abv==null){toast("Введите ABV струи — это главное поле.");$("mAbv").focus();return;}
+ if(abv<0||abv>96){toast("ABV должен быть 0–96%.");$("mAbv").focus();return;}
+ const t1=num($("mT1").value),t2=num($("mT2").value);
+ if((t1!=null&&(t1<0||t1>110))||(t2!=null&&(t2<0||t2>110))){toast("Температура 0–110 °C.");return;}
+ const mode=$("mVolMode").value;S.volMode=mode;let input=num($("mVol").value),vol,est=false;const prevTotal=volTotal();
+ if(input==null||input<=0){const prev=last();const dt=prev?(Date.now()-prev.t)/1000:(Date.now()-S.t0)/1000;const{list}=computePhases();const ph=list.length?list[list.length-1].latch:1;const rate=ph===1?S.settings.headsRate:S.settings.rate;vol=Math.max(0,Math.round(rate*Math.max(1,dt)/3600*1000));est=true;}
+ else if(mode==="total"){vol=Math.max(0,input-prevTotal);}else{vol=input;}
+ const p=num($("mP").value);
+ S.measurements.push({t:Date.now(),t1:t1??0,t2:t2??0,abv,vol_ml:vol,vol_est:est,p,note:$("mNote").value.trim().slice(0,120)});
+ ["mT1","mT2","mAbv","mVol","mP","mNote"].forEach(id=>$(id).value="");
+ save();render();toast(`Замер №${S.measurements.length} записан ✓ (${Math.round(vol)} мл интервал)`);$("mAbv").focus();
+}catch(e){toast("Ошибка записи: "+e.message);}}
+function deleteMeasure(i){const m=S.measurements[i];if(!m)return;S.measurements.splice(i,1);const{latch}=computePhases();lastAnnounced=latch;ackPhase=Math.max(ackPhase,latch);save();render();
+ toast(`Замер №${i+1} удалён`,()=>{S.measurements.splice(i,0,m);save();render();toast("Замер восстановлен");});}
+function resetAll(){const ans=prompt("Для сброса всех данных введите слово: СБРОС");if(ans!=="СБРОС")return;const snap=JSON.stringify(S);S=defaultState();S.settings.theme=document.documentElement.dataset.theme;lastAnnounced=0;ackPhase=0;fillSetup();save();render();setPage("status");closeModal("settingsModal");
+ toast("Все данные сброшены",()=>{S=migrate(JSON.parse(snap));fillSetup();save();render();toast("Данные восстановлены");});}
+function loadDemo(){S=defaultState();S.demo=true;S.running=true;S.volMode="interval";S.cal={t1:89.5,t2:81.9,firstAbv:62,p:748,unit:"mm",alt:0,applied:true};
+ const t0=Date.now()-95*60000;S.t0=t0;
+ const rows=[[0,89.5,81.9,70,120],[8,90.1,82.6,64,180],[16,90.8,83.3,60,320],[25,91.5,84.0,57,340],[34,92.1,84.7,54,360],[44,92.7,85.3,51,360],[55,93.2,85.9,47,350],[67,93.7,86.5,43,330],[80,94.2,87.0,38,300],[93,94.6,87.5,33,260]];
+ S.measurements=rows.map(r=>({t:t0+r[0]*60000,t1:r[1],t2:r[2],abv:r[3],vol_ml:r[4],vol_est:false,p:748,note:""}));
+ lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;fillSetup();save();render();}
+function fillSetup(){const st=S.settings;$("pV").value=st.V;$("pAbv").value=st.abv;$("pYield").value=st.yield;$("pRate").value=st.rate;$("pKw").value=st.kw;$("pTariff").value=st.tariff;$("pAcPrice").value=st.acPrice;$("pWater").value=st.water;
+ $("aHeadsPct").value=st.headsPct;$("aTailsAbv").value=st.tailsAbv;$("aStopAbv").value=st.stopAbv;$("aStopT").value=st.stopT;$("aHeadsAbv").value=st.headsAbv;$("aHeadsRate").value=st.headsRate;$("aTailsBack").checked=st.tailsBack;
+ $("vHeadsPct").textContent=st.headsPct+"%";$("vTailsAbv").textContent=st.tailsAbv+"%";$("vStopAbv").textContent=st.stopAbv+"%";$("vStopT").textContent=fmt(st.stopT,1);
+ syncCalInputs();checkThr();}
+function checkThr(){const st=S.settings;const ok=st.stopAbv<st.tailsAbv&&st.tailsAbv<st.headsAbv;
+ $("thrWarn").innerHTML=ok?"Порядок порогов верный: стоп "+st.stopAbv+"% &lt; хвосты "+st.tailsAbv+"% &lt; головы "+st.headsAbv+"%.":"⚠️ Нарушен порядок: стоп &lt; хвосты &lt; порог голов.";
+ $("thrWarn").className=ok?"info ok":"info warn";}
+function download(name,content,type){const blob=new Blob([content],{type});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+function exportCsv(){if(!S.measurements.length){toast("Нет замеров");return;}const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const rows=[["#","время_сек","ABV_%","T_куба_прибор","T_пара_прибор","T_куба_прив","T_пара_прив","объём_мл","объём_оценён","АС_накопл_л","комментарий"].map(q).join(",")];let ac=0;
+ S.measurements.forEach((m,i)=>{ac+=m.vol_ml/1000*m.abv/100;const t1=corrT(m.t1,false,m.p),t2=corrT(m.t2,true,m.p);
+  rows.push([i+1,Math.round((m.t-(S.t0||m.t))/1000),m.abv,m.t1||"",m.t2||"",t1!=null?t1.toFixed(1):"",t2!=null?t2.toFixed(1):"",Math.round(m.vol_ml),m.vol_est?1:0,ac.toFixed(3),m.note.replace(/[\r\n]+/g," ")].map(q).join(","));});
+ download("peregon_"+new Date().toISOString().slice(0,10)+".csv","﻿"+rows.join("\r\n"),"text/csv;charset=utf-8");toast("CSV сохранён");}
+function exportJson(){download("peregon_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(S,null,1),"application/json");toast("JSON сохранён — полная копия");}
+let importKind="json";
+function pickFile(k){importKind=k;$("fileInput").value="";$("fileInput").click();}
+function importCsv(text){text=text.replace(/^﻿/,"");const lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)throw new Error("пустой CSV");
+ const delim=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?";":",";
+ const parse=line=>{const out=[];let cur="",inq=false;for(let i=0;i<line.length;i++){const ch=line[i];if(inq){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else inq=false;}else cur+=ch;}else if(ch==='"')inq=true;else if(ch===delim){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out;};
+ const head=parse(lines[0]).map(h=>h.toLowerCase());const find=(...k)=>head.findIndex(h=>k.some(x=>h.includes(x)));
+ const iT=find("время","time","сек"),iA=find("abv","крепость"),i1=find("t_куба_прибор","t куба","куба"),i2=find("t_пара_прибор","t пара","пара"),iV=find("объём","объем","vol"),iN=find("коммент","note");
+ if(iA<0)throw new Error("не найдена колонка ABV");const ms=[];let maxSec=0;
+ for(let i=1;i<lines.length;i++){const c=parse(lines[i]);const abv=num(c[iA]);if(abv==null)continue;const sec=iT>=0?(num(c[iT])??0):i*600;maxSec=Math.max(maxSec,sec);
+  ms.push({sec,abv:clamp(abv,0,96),t1:i1>=0?(num(c[i1])??0):0,t2:i2>=0?(num(c[i2])??0):0,vol:Math.max(0,iV>=0?(num(c[iV])??0):0),note:iN>=0?String(c[iN]||"").slice(0,120):""});}
+ if(!ms.length)throw new Error("нет строк с ABV");
+ if(S.running&&!S.demo&&S.measurements.length&&!confirm("Заменить текущие замеры данными из CSV?"))return;
+ const t0=Date.now()-maxSec*1000;S.demo=false;S.running=true;S.t0=t0;S.volMode="interval";
+ S.measurements=ms.map(m=>({t:t0+m.sec*1000,t1:m.t1,t2:m.t2,abv:m.abv,vol_ml:m.vol,vol_est:false,p:null,note:m.note}));
+ lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;save();render();toast("CSV импортирован: "+ms.length+" замеров");}
+function openModal(id){$(id).classList.add("on");if(id==="calModal"){syncCalInputs();renderCalRead();}if(id==="installModal")refreshInstall();}
+function closeModal(id){$(id).classList.remove("on");}
+function setPage(p){$("pageStatus").classList.toggle("hide",p!=="status");$("pageMeasure").classList.toggle("hide",p!=="measure");
+ $("navStatus").classList.toggle("on",p==="status");$("navMeasure").classList.toggle("on",p==="measure");
+ window.scrollTo({top:0,behavior:"smooth"});if(p==="measure"&&S.running&&!S.demo)setTimeout(()=>$("mAbv").focus(),350);}
+function setTab(t){activeTab=t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+ $("wrapTemp").classList.toggle("hide",t!=="temp");$("wrapAbv").classList.toggle("hide",t!=="abv");$("wrapTbl").classList.toggle("hide",t!=="tbl");
+ requestAnimationFrame(()=>renderCharts(true));}
+function loadDemoExit(){S=defaultState();S.settings.theme=document.documentElement.dataset.theme;lastAnnounced=0;ackPhase=0;fillSetup();save();render();setPage("status");}
+/* ---- PWA / install ---- */
+let deferredPrompt=null;
+const isStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isSecure=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
+function refreshInstall(){
+ const el=$("installState"),btn=$("btnInstallNow");
+ if(isStandalone){el.innerHTML="✅ Уже запущено как установленное приложение.";btn.disabled=true;btn.textContent="✅ Установлено";return;}
+ if(deferredPrompt){el.innerHTML="Готово к установке. Нажмите кнопку — появится системный диалог Android.";btn.disabled=false;btn.textContent="📲 Установить приложение";return;}
+ if(isSecure){el.innerHTML="Страница по HTTPS, но браузер ещё не предложил установку. Откройте меню ⋮ → «Установить приложение». Если пункта нет — обновите страницу.";btn.disabled=false;btn.textContent="📲 Попробовать установить";return;}
+ el.innerHTML="⚠️ Сейчас страница открыта как локальный файл ("+location.protocol+"). Установка и постоянное хранилище доступны только по HTTPS. Выложите папку с файлами на бесплатный хостинг и откройте ссылку.";
+ btn.disabled=true;btn.textContent="📲 Недоступно для локального файла";
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;refreshInstall();$("btnInstallApp").classList.remove("hide");});
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;refreshInstall();toast("Приложение установлено ✓");});
+$("btnInstallNow").addEventListener("click",async()=>{
+ if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;refreshInstall();if(r.outcome==="accepted")toast("Установка запущена ✓");return;}
+ if(isSecure){toast("Откройте меню ⋮ → «Установить приложение»");return;}
+ toast("Нужен HTTPS-хостинг — см. шаги ниже");
+});
+if("serviceWorker" in navigator&&isSecure){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+if(isStandalone)$("btnInstallApp").classList.add("hide");
+/* ---- events ---- */
+$("toastUndo").addEventListener("click",()=>{if(undoBuf){undoBuf();undoBuf=null;}$("toast").classList.remove("on");render();});
+["calModal","settingsModal","installModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))closeModal(id);}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("calModal");closeModal("settingsModal");closeModal("installModal");}});
+$("btnOpenCal").addEventListener("click",()=>openModal("calModal"));
+$("btnStripEdit").addEventListener("click",()=>openModal("calModal"));
+$("btnOpenSettings").addEventListener("click",()=>openModal("settingsModal"));
+$("btnInstallApp").addEventListener("click",()=>openModal("installModal"));
+$("calModalClose").addEventListener("click",()=>closeModal("calModal"));
+$("settingsClose").addEventListener("click",()=>closeModal("settingsModal"));
+$("installClose").addEventListener("click",()=>closeModal("installModal"));
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+$("navStatus").addEventListener("click",()=>setPage("status"));
+$("navMeasure").addEventListener("click",()=>setPage("measure"));
+$("btnQuickMeasure").addEventListener("click",()=>setPage("measure"));
+$("btnGoStart").addEventListener("click",()=>{if(S.demo)loadDemoExit();else{setPage("status");$("setupCard").scrollIntoView({behavior:"smooth"});}});
+$("btnDemoExit").addEventListener("click",loadDemoExit);
+$("btnStart").addEventListener("click",startRun);
+$("btnCal").addEventListener("click",()=>applyCal(false));
+$("btnCalClear").addEventListener("click",()=>{S.cal={t1:null,t2:null,firstAbv:62,p:748,unit:"mm",alt:0,applied:false};$("cT1").value="";$("cT2").value="";$("cFirstAbv").value=62;$("cP").value=748;$("cPUnit").value="mm";$("cAlt").value=0;save();render();toast("Калибровка сброшена");});
+$("btnAdd").addEventListener("click",addMeasure);
+$("mVolMode").addEventListener("change",()=>{S.volMode=$("mVolMode").value;save();});
+["mT1","mT2","mAbv","mVol","mP","mNote"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addMeasure();}}));
+$("btnReset").addEventListener("click",resetAll);
+$("btnCsv").addEventListener("click",exportCsv);
+$("btnJson").addEventListener("click",exportJson);
+$("btnStoreJson").addEventListener("click",exportJson);
+$("btnImpJson").addEventListener("click",()=>pickFile("json"));
+$("btnImpCsv").addEventListener("click",()=>pickFile("csv"));
+$("fileInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{if(importKind==="json"){const o=JSON.parse(rd.result);if(!o||!Array.isArray(o.measurements))throw new Error("нет замеров");
+  if(S.running&&!S.demo&&S.measurements.length&&!confirm("Заменить текущий перегон данными из файла?"))return;
+  S=migrate(o);S.demo=false;lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;fillSetup();save();render();closeModal("settingsModal");toast("JSON импортирован: "+S.measurements.length+" замеров");}
+  else{importCsv(String(rd.result));closeModal("settingsModal");}}catch(err){toast("Ошибка импорта: "+err.message);}};
+ rd.readAsText(f);});
+$("banner").addEventListener("click",()=>{ackPhase=Math.max(ackPhase,recommend().phase);render();toast("Повтор сигнала выключен для этой фазы");});
+$("btnSound").addEventListener("click",()=>{S.settings.sound=!S.settings.sound;ensureAudio();save();render();toast(S.settings.sound?"Звук включён":"Звук выключен");});
+$("btnTheme").addEventListener("click",()=>{S.settings.theme=S.settings.theme==="dark"?"light":"dark";save();render();renderCharts(true);});
+document.addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){deleteMeasure(+d.dataset.del);return;}ensureAudio();},{passive:true});
+["pV","pAbv","pYield","pAcPrice"].forEach(id=>$(id).addEventListener("input",renderCalcInfo));
+["pV","pAbv","pYield","pRate","pKw","pTariff","pAcPrice","pWater"].forEach(id=>$(id).addEventListener("change",()=>{readSetup();save();render();}));
+const liveRange=(id,vid,key,f)=>$(id).addEventListener("input",()=>{S.settings[key]=num($(id).value);$(vid).textContent=f(S.settings[key]);checkThr();save();render();});
+liveRange("aHeadsPct","vHeadsPct","headsPct",v=>v+"%");liveRange("aTailsAbv","vTailsAbv","tailsAbv",v=>v+"%");liveRange("aStopAbv","vStopAbv","stopAbv",v=>v+"%");liveRange("aStopT","vStopT","stopT",v=>fmt(v,1));
+$("aHeadsAbv").addEventListener("change",()=>{S.settings.headsAbv=clamp(num($("aHeadsAbv").value)??55,40,75);checkThr();save();render();});
+$("aHeadsRate").addEventListener("change",()=>{S.settings.headsRate=Math.max(.05,num($("aHeadsRate").value)??0.3);save();});
+$("aTailsBack").addEventListener("change",()=>{S.settings.tailsBack=$("aTailsBack").checked;save();render();});
+["cT1","cT2","cFirstAbv","cP","cAlt"].forEach(id=>$(id).addEventListener("input",()=>{const c=S.cal;c.t1=num($("cT1").value);c.t2=num($("cT2").value);c.firstAbv=clamp(num($("cFirstAbv").value)??62,20,96);c.p=num($("cP").value)??748;c.alt=Math.max(0,num($("cAlt").value)??0);renderCalRead();}));
+$("cPUnit").addEventListener("change",()=>{S.cal.unit=$("cPUnit").value;renderCalRead();});
+["qcT1","qcT2"].forEach(id=>$(id).addEventListener("input",updateQuick));
+setInterval(()=>{const t=S.t0?fmtT((Date.now()-S.t0)/1000):"00:00:00";$("hdrTimer").textContent=t;$("mTimer").textContent=S.running?t:"—";},1000);
+setInterval(()=>{if(!S.running||S.demo)return;const r=recommend();if(r.phase>=3&&ackPhase<r.phase&&S.settings.sound&&document.visibilityState==="visible")announce(r.phase);},45000);
+setInterval(()=>{if(S.running)render();},5000);
+let rsz;window.addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(()=>renderCharts(true),150);});
+window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{const o=JSON.parse(e.newValue);if((o.t0||0)>=(S.t0||0)){S=migrate(o);fillSetup();render();toast("Синхронизировано из другой вкладки");}}catch(err){}}});
+window.addEventListener("beforeunload",e=>{if(S.running&&!S.demo&&!storageOK&&S.measurements.length){e.preventDefault();e.returnValue="";}});
+(function init(){const had=loadBest();if(!had||(!S.running&&!S.measurements.length))loadDemo();else{fillSetup();lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;}
+ render();setTab("temp");refreshInstall();setTimeout(()=>renderCharts(true),120);})();
+</script>
+</body>
+</html>
