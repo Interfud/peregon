@@ -4,13 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0a07">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Перегон">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0a07'/%3E%3Ccircle cx='32' cy='30' r='14' fill='%23ff7a1a'/%3E%3Ccircle cx='27' cy='25' r='5' fill='%23ffb020'/%3E%3Crect x='28' y='44' width='8' height='10' rx='3' fill='%23ff7a1a'/%3E%3C/svg%3E">
-<title>Перегон · прямоток v12</title>
+<title>Перегон · прямоток v13</title>
 <style>
 :root{--bg:#0c0a07;--bg2:#14100a;--surf:#1e1811;--surf2:#282016;--over:#352b1d;--over2:#41341f;--line:#453827;--line2:#5c4a30;--txt:#f7efe2;--mut:#b3a289;--dim:#7f6f58;--copper:#ff7a1a;--ember:#ff3b30;--flame:#ffb020;--gold:#e8c46a;--spirit:#3ddc84;--vapor:#22d3ee;--tails:#c084fc;--ok:#2fbf71;--warn:#ffb020;--bad:#ff4d42;--info:#22d3ee;--mono:ui-monospace,"SF Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--grid:#3a2f20;--chartbg:#151009;--shadow:0 10px 30px rgba(0,0,0,.45);--r:14px}
 [data-theme="light"]{--bg:#f2e9db;--bg2:#ece1cf;--surf:#fbf6ec;--surf2:#f3ead9;--over:#eadfc8;--over2:#e0d2b4;--line:#d8c8a8;--line2:#c4ae85;--txt:#241a0e;--mut:#6b5b41;--dim:#93815f;--copper:#d95f00;--ember:#d92b20;--flame:#c07f00;--gold:#9a7a1e;--spirit:#0f9d58;--vapor:#0891b2;--tails:#8b3fd6;--ok:#178a4c;--warn:#b26a00;--bad:#c62828;--info:#0891b2;--grid:#d9c9a9;--chartbg:#f7f0e2;--shadow:0 8px 24px rgba(120,90,40,.18)}
@@ -26,26 +20,25 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .wrap{max-width:980px;margin:0 auto}
 header{position:sticky;top:0;z-index:50;margin:0 -12px 12px;padding:10px 12px 8px;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--copper),var(--flame),var(--vapor),transparent);opacity:.7}
-.hrow{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto}
+.hrow{display:flex;align-items:center;gap:8px;max-width:980px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;white-space:nowrap}
 .brand .dot{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--flame),var(--copper) 60%,#8a3d00);box-shadow:0 0 12px var(--copper);animation:ember 2.6s ease-in-out infinite}
 @keyframes ember{50%{box-shadow:0 0 20px var(--flame)}}
 .brand small{color:var(--dim);font-weight:600;font-size:11px}.hspace{flex:1}
-.pill{font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--over);color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.pill{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--over);color:var(--mut);text-transform:uppercase;white-space:nowrap}
 .pill[data-p="1"]{color:#ff8a7a;border-color:var(--ember);background:rgba(255,59,48,.12)}
 .pill[data-p="2"]{color:var(--spirit);border-color:var(--spirit);background:rgba(61,220,132,.10)}
 .pill[data-p="3"]{color:var(--flame);border-color:var(--flame);background:rgba(255,176,32,.12)}
 .pill[data-p="4"]{color:var(--tails);border-color:var(--tails);background:rgba(192,132,252,.12)}
-[data-theme="light"] .pill[data-p="1"]{color:var(--ember)}
+.pill.stage{color:var(--vapor);border-color:var(--vapor)}
 .htimer{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:700}
-.iconbtn{width:42px;height:42px;min-height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--over);color:var(--txt);font-size:17px;display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
-.iconbtn:hover{border-color:var(--copper);box-shadow:0 0 0 3px rgba(255,122,26,.15)}.iconbtn:active{transform:scale(.93)}.iconbtn.off{opacity:.55}
+.iconbtn{width:40px;height:40px;min-height:40px;border-radius:11px;border:1px solid var(--line2);background:var(--over);color:var(--txt);font-size:16px;display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
+.iconbtn:active{transform:scale(.93)}.iconbtn.off{opacity:.55}
 .nav,.tools{display:flex;gap:8px;max-width:980px;margin:8px auto 0}
-.nav button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--surf);color:var(--mut);font-weight:800;font-size:14px;cursor:pointer;transition:.18s}
+.nav button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--surf);color:var(--mut);font-weight:800;font-size:13.5px;cursor:pointer;transition:.18s}
 .nav button.on{background:linear-gradient(120deg,var(--copper),var(--flame));color:#170c03;border-color:transparent;box-shadow:0 4px 18px rgba(255,122,26,.35)}
 .tools button{flex:1;min-height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--surf);color:var(--mut);font-weight:700;font-size:12.5px;cursor:pointer}
 .tools button:hover,.nav button:not(.on):hover{color:var(--txt);border-color:var(--copper)}
-.tools button.install{border-color:var(--spirit);color:var(--spirit)}
 .card{background:linear-gradient(135deg,var(--surf),var(--surf2));border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:13px;box-shadow:var(--shadow);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 h2{font-size:12px;color:var(--flame);text-transform:uppercase;letter-spacing:.1em;font-weight:800;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:12px;display:flex;align-items:center;gap:8px}
@@ -139,15 +132,20 @@ td .del{min-height:32px;padding:3px 9px;font-size:12px;border-radius:8px}
 [data-theme="light"] .rrow .ph.he{color:var(--ember)}
 .gate{background:rgba(255,176,32,.09);border:1px solid var(--flame);border-radius:12px;padding:16px;text-align:center;margin-bottom:13px}
 .gate p{color:var(--mut);font-size:13px;margin-bottom:11px}
+.bcard{background:var(--surf);border:1px solid var(--line2);border-radius:12px;padding:12px;margin-bottom:10px;animation:rise .4s both}
+.bcard .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bcard .top b{font-family:var(--mono);font-size:17px;color:var(--gold)}
+.bcard .top .tag{font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+.bcard .tag.s1{color:var(--copper);background:rgba(255,122,26,.14)}.bcard .tag.s2{color:var(--vapor);background:rgba(34,211,238,.14)}
+.bcard .meta{font-size:12px;color:var(--mut);font-family:var(--mono);margin:6px 0}
+.bcard .acts{display:flex;gap:8px;flex-wrap:wrap}
+.bcard .acts button{min-height:40px;padding:6px 12px;font-size:12px}
+.acbig{font-family:var(--mono);font-size:30px;font-weight:800;color:var(--spirit)}
 .modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px;background:rgba(5,3,1,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .modal.on{display:grid}
 .modal .box{width:100%;max-width:660px;max-height:88vh;overflow:auto;background:linear-gradient(135deg,var(--surf),var(--surf2));border:1px solid var(--line2);border-radius:16px;padding:16px;box-shadow:var(--shadow);animation:rise .3s cubic-bezier(.2,.7,.2,1)}
 .modal .x{width:38px;height:38px;min-height:38px;border-radius:10px;font-size:15px;flex:none}
 .btngrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}@media(max-width:480px){.btngrid{grid-template-columns:1fr}}
-.steps{counter-reset:s;list-style:none;margin:6px 0}
-.steps li{counter-increment:s;position:relative;padding:0 0 12px 34px;font-size:13px;color:var(--mut)}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:linear-gradient(120deg,var(--copper),var(--flame));color:#170c03;font-weight:800;font-size:13px;display:grid;place-items:center}
-.steps li b{color:var(--txt)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);z-index:100;background:var(--over);border:1px solid var(--copper);border-radius:12px;padding:11px 18px;font-size:13.5px;opacity:0;transition:.3s cubic-bezier(.2,.7,.2,1);box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;max-width:92%}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}#toast button{min-height:34px;padding:5px 12px;font-size:12px}
 details.adv{border:1px solid var(--line);border-radius:11px;padding:0 13px;margin-top:12px;background:var(--surf)}
@@ -162,14 +160,14 @@ details.adv .inner{padding:4px 0 14px}
 footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);font-size:11px}
 @media(max-width:560px){.brand small{display:none}.htimer{font-size:12px}.stat .v{font-size:22px}.stat.big .v{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{header,.nav,.tools,.tabs,#toast,button,.note,.modal{display:none!important}.card{box-shadow:none;border:1px solid #bbb}}
 </style>
 </head>
 <body>
 <header>
   <div class="hrow">
-    <div class="brand"><span class="dot"></span>Перегон <small>прямоток · v12</small></div>
+    <div class="brand"><span class="dot"></span>Перегон <small>v13</small></div>
     <div class="hspace"></div>
+    <span class="pill stage" id="hdrStage">1-й</span>
     <span class="pill" id="hdrPhase" data-p="0">—</span>
     <span class="htimer" id="hdrTimer">00:00:00</span>
     <button class="iconbtn" id="btnSound" title="Звук">🔔</button>
@@ -178,17 +176,17 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
   <div class="nav">
     <button class="on" id="navStatus">📊 Статус</button>
     <button id="navMeasure">📝 Замер</button>
+    <button id="navResults">📦 Итоги</button>
   </div>
   <div class="tools">
     <button id="btnOpenCal">🌡 Первые капли</button>
     <button id="btnOpenSettings">⚙️ Настройки</button>
-    <button class="install" id="btnInstallApp">📲 Установить</button>
   </div>
 </header>
 
 <div class="wrap">
   <div class="note demo hide" id="demoNote"><span>🧪 <b>Демо-перегон</b> — пример данных.</span><button class="pri" id="btnDemoExit">▶ Начать мой перегон</button></div>
-  <div class="note store hide" id="storeNote"><span>⚠️ Браузер не даёт сохранять данные (content://). Установите приложение (📲) или делайте JSON-экспорт.</span><button class="ghost" id="btnStoreJson">💾 JSON</button></div>
+  <div class="note store hide" id="storeNote"><span>⚠️ Браузер не даёт сохранять данные. Делайте JSON-экспорт.</span><button class="ghost" id="btnStoreJson">💾 JSON</button></div>
 
   <div class="banner" id="banner" role="status" aria-live="polite">
     <div id="bannerTitle">—</div><small id="bannerHint"></small>
@@ -207,8 +205,8 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
     <div class="card" id="setupCard">
       <h2>1 · Параметры партии</h2>
       <div class="row">
-        <div class="f"><label>Объём браги, л</label><input type="number" id="pV" value="50" step="0.5" min="1" inputmode="decimal"></div>
-        <div class="f"><label>Крепость браги, %</label><input type="number" id="pAbv" value="13" step="0.5" min="0.5" max="25" inputmode="decimal"></div>
+        <div class="f"><label>Объём браги/сырца, л</label><input type="number" id="pV" value="50" step="0.5" min="1" inputmode="decimal"></div>
+        <div class="f"><label>Крепость, %</label><input type="number" id="pAbv" value="13" step="0.5" min="0.5" max="96" inputmode="decimal"></div>
         <div class="f"><label>КПД отбора, %</label><input type="number" id="pYield" value="88" step="1" min="50" max="98" inputmode="numeric"></div>
         <div class="f"><label>Скорость тела, л/ч</label><input type="number" id="pRate" value="2" step="0.1" min="0.1" inputmode="decimal"></div>
       </div>
@@ -216,11 +214,11 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
         <summary>Расширенные пороги</summary>
         <div class="inner">
           <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Головы, % от АС</span><b id="vHeadsPct">4%</b></div><input type="range" id="aHeadsPct" min="0" max="8" step="0.5" value="4"></div>
-          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Хвосты при ABV ≤</span><b id="vTailsAbv">22%</b></div><input type="range" id="aTailsAbv" min="12" max="40" step="1" value="22"></div>
-          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Стоп при ABV ≤ (главный)</span><b id="vStopAbv">12%</b></div><input type="range" id="aStopAbv" min="5" max="20" step="1" value="12"></div>
+          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Хвосты при ABV ≤</span><b id="vTailsAbv">22%</b></div><input type="range" id="aTailsAbv" min="12" max="60" step="1" value="22"></div>
+          <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>Стоп при ABV ≤</span><b id="vStopAbv">12%</b></div><input type="range" id="aStopAbv" min="5" max="30" step="1" value="12"></div>
           <div class="f" style="margin-bottom:10px"><div class="rlabel"><span>T куба привед. · предупреждение, °C</span><b id="vStopT">98.0</b></div><input type="range" id="aStopT" min="96" max="100" step="0.5" value="98"></div>
           <div class="row">
-            <div class="f"><label>Порог голов ABV &gt;</label><input type="number" id="aHeadsAbv" value="55" min="40" max="75" inputmode="numeric"></div>
+            <div class="f"><label>Порог голов ABV &gt;</label><input type="number" id="aHeadsAbv" value="55" min="40" max="90" inputmode="numeric"></div>
             <div class="f"><label>Скорость голов, л/ч</label><input type="number" id="aHeadsRate" value="0.3" step="0.1" min="0.05" inputmode="decimal"></div>
           </div>
           <label class="tgl" style="margin-top:8px"><input type="checkbox" id="aTailsBack"><span class="tr"></span><span>Хвосты верну в следующий перегон</span></label>
@@ -232,7 +230,7 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
     </div>
 
     <div class="card hide" id="statusCard">
-      <h2>2 · Статус перегона <span class="sp"></span><button class="pri" id="btnQuickMeasure" style="min-height:38px;padding:6px 14px;font-size:12px">＋ Замер</button></h2>
+      <h2>2 · Статус перегона <span class="sp"></span><button class="ghost" id="btnToResults" style="min-height:38px;padding:6px 12px;font-size:12px">📦 Итог</button><button class="pri" id="btnQuickMeasure" style="min-height:38px;padding:6px 14px;font-size:12px">＋ Замер</button></h2>
       <div class="sgrid">
         <div class="stat big" style="--c:var(--copper)"><div class="l">Состояние</div><div class="v" id="stateBig">—</div><div class="s" id="stateHint">—</div></div>
         <div class="stat" style="--c:var(--spirit)"><div class="l">ABV струи</div><div class="v" id="abvNow">—</div><div class="s">ареометр · 20 °C</div></div>
@@ -268,7 +266,6 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
           <span class="li" style="color:var(--bad)"><span class="sw dash"></span>предупр. <b id="lgStopT">98°</b></span>
         </div>
         <canvas id="cvTemp"></canvas>
-        <div class="info" style="margin-bottom:0">Приведённые температуры. Ось X — время от первых капель, мин.</div>
       </div>
       <div id="wrapAbv" class="hide">
         <div class="legend">
@@ -277,7 +274,6 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
           <span class="li" style="color:var(--tails)"><span class="sw dash"></span>стоп <b id="lgStopA">12%</b></span>
         </div>
         <canvas id="cvAbv"></canvas>
-        <div class="info" style="margin-bottom:0">Крепость струи по ареометру (проба 20 °C). Ось X — время, мин.</div>
       </div>
       <div id="wrapTbl" class="hide">
         <div class="jwrap"><table>
@@ -289,11 +285,11 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
 
     <div class="card">
       <h2>Шпаргалка</h2>
-      <div class="info"><b>Головы:</b> ~<span id="chHeads">4</span>% от АС (≈ <span id="chHeadsMl">—</span> мл жидкости). Отбросить покапельно.</div>
+      <div class="info"><b>Головы:</b> ~<span id="chHeads">4</span>% от АС (≈ <span id="chHeadsMl">—</span> мл). Отбросить покапельно.</div>
       <div class="info" style="border-left-color:var(--spirit)"><b>Тело:</b> от порога голов до ABV ≤ <span id="chTails">22</span>%.</div>
       <div class="warnbox"><b>→ Хвосты:</b> ABV ≤ <span id="chTails2">22</span>%. Смените ёмкость.</div>
-      <div class="warnbox stop"><b>Стоп:</b> ABV ≤ <span id="chStopA">12</span>% (главный прибор — ареометр). Высокая приведённая T куба — только предупреждение, не автостоп.</div>
-      <div class="info" style="margin-bottom:0"><b>Фазы не откатываются.</b> Ошиблись — удалите замер ✕. Объём: «с прошлого» или «всего с начала».</div>
+      <div class="warnbox stop"><b>Стоп:</b> ABV ≤ <span id="chStopA">12</span>%. Высокая T куба — только предупреждение.</div>
+      <div class="info" style="margin-bottom:0"><b>Фазы не откатываются.</b> Ошиблись — удалите замер ✕. После стопа запишите результат во вкладке «📦 Итоги».</div>
     </div>
   </div>
 
@@ -321,18 +317,41 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
         <div class="f"><label>Комментарий</label><input type="text" id="mNote" placeholder="необязательно" maxlength="120"></div>
       </div>
       <button class="grn big" id="btnAdd">✓ ЗАПИСАТЬ ЗАМЕР</button>
-      <div class="info" style="margin-bottom:0">Ареометр градуирован на 20 °C — горячую струю остудите. <b>«Всего с начала»</b> — накопленный литраж (программа сама вычтет прошлое). «С прошлого» — только новый интервал.</div>
       <div class="recent"><h3>Последние замеры</h3><div id="recentList"><div class="empty">замеров пока нет</div></div></div>
     </div>
   </div>
 
-  <footer>Перегон · прямоток v12 · PWA — устанавливается на Android как приложение, работает офлайн.</footer>
+  <div id="pageResults" class="hide">
+    <div class="card">
+      <h2>📦 Итог перегона · паспорт партии</h2>
+      <div class="sub">Запишите, сколько мл и какой крепости получился продукт. Программа посчитает абсолютный спирт (АС) и сохранит паспорт — его можно использовать как сырьё для второго перегона.</div>
+      <div class="row">
+        <div class="f"><label>Объём продукта, мл</label><input type="number" id="rVol" step="10" min="0" placeholder="8500" inputmode="numeric"></div>
+        <div class="f"><label>Крепость продукта, %</label><input type="number" id="rAbv" step="0.5" min="0" max="96" placeholder="35" inputmode="decimal"></div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="f"><label>Комментарий (фракция, вкус, запах)</label><input type="text" id="rNote" placeholder="тело, без хвостов" maxlength="120"></div>
+      </div>
+      <div class="info ok" style="margin-top:12px">Абсолютный спирт: <span class="acbig" id="rAc">0.00</span> л <span id="rAcHint" style="color:var(--mut)"></span></div>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" id="btnFillFromRun" style="flex:1">⤵ Подставить из текущего перегона</button>
+        <button class="grn" id="btnSaveResult" style="flex:1">💾 Сохранить паспорт</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Сохранённые партии <span class="sp"></span><span class="pill" id="batchCount">0</span></h2>
+      <div id="batchList"><div class="empty">партий пока нет</div></div>
+      <div class="info" style="margin-bottom:0">«▶ Второй перегон» запускает новый перегон, где объём и крепость сырья берутся из паспорта. Для питья без повторной перегонки режьте тело раньше (≈35–40%); для сырца под вторую перегонку — до 20–25%.</div>
+    </div>
+  </div>
+
+  <footer>Перегон · прямоток v13 · паспорт партии и второй перегон. Данные сохраняются между обновлениями.</footer>
 </div>
 
-<div class="modal" id="calModal" role="dialog" aria-modal="true" aria-label="Калибровка первых капель">
+<div class="modal" id="calModal" role="dialog" aria-modal="true">
   <div class="box">
-    <h2>🌡 Первые капли · калибровка <span class="sp"></span><button class="ghost x" id="calModalClose" title="Закрыть">✕</button></h2>
-    <div class="sub">Введите показания обоих градусников в момент первых капель. Программа вычислит поправку каждого и применит её ко всем замерам. <b>Пар в царге обычно читает на 5–15° ниже кипения — это нормально.</b> Поправка влияет только на отображение и предупреждение по T; стоп — по ареометру.</div>
+    <h2>🌡 Первые капли · калибровка <span class="sp"></span><button class="ghost x" id="calModalClose">✕</button></h2>
+    <div class="sub">Показания обоих градусников в момент первых капель. Пар в царге читает на 5–15° ниже кипения — это нормально. Поправка влияет только на отображение и предупреждение по T; стоп — по ареометру.</div>
     <div class="row">
       <div class="f"><label>T куба при первых каплях, °C</label><input type="number" id="cT1" step="0.1" min="0" max="110" placeholder="89.5" inputmode="decimal"></div>
       <div class="f"><label>T пара при первых каплях, °C</label><input type="number" id="cT2" step="0.1" min="0" max="110" placeholder="74.2" inputmode="decimal"></div>
@@ -341,7 +360,7 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
     <div class="row" style="margin-top:10px">
       <div class="f"><label>Давление при первых каплях</label><input type="number" id="cP" step="1" min="400" max="1100" value="748" inputmode="decimal"></div>
       <div class="f" style="max-width:130px"><label>Единицы</label><select id="cPUnit"><option value="mm">мм рт. ст.</option><option value="hpa">гПа</option></select></div>
-      <div class="f"><label>Высота, м (если давление из погоды)</label><input type="number" id="cAlt" step="10" min="0" max="4000" value="0" inputmode="numeric"></div>
+      <div class="f"><label>Высота, м</label><input type="number" id="cAlt" step="10" min="0" max="4000" value="0" inputmode="numeric"></div>
     </div>
     <div class="calread" id="calRead"></div>
     <div class="quick">
@@ -354,14 +373,14 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
       <button class="grn" id="btnCal" style="flex:1">✓ Применить и закрыть</button>
       <button class="ghost" id="btnCalClear">Сбросить</button>
     </div>
-    <div class="info" id="calHint" style="margin-bottom:0">Введите показания при первых каплях и нажмите «Применить». Можно применить даже с одним градусником.</div>
+    <div class="info" id="calHint" style="margin-bottom:0">Введите показания и нажмите «Применить».</div>
   </div>
 </div>
 
-<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-label="Настройки">
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true">
   <div class="box">
-    <h2>⚙️ Настройки <span class="sp"></span><button class="ghost x" id="settingsClose" title="Закрыть">✕</button></h2>
-    <h3 style="margin-top:0">Экономика перегона</h3>
+    <h2>⚙️ Настройки <span class="sp"></span><button class="ghost x" id="settingsClose">✕</button></h2>
+    <h3 style="margin-top:0">Экономика</h3>
     <div class="row">
       <div class="f"><label>Мощность ТЭН, кВт</label><input type="number" id="pKw" value="3.5" step="0.1" min="0.1" inputmode="decimal"></div>
       <div class="f"><label>Тариф, ₽/кВт·ч</label><input type="number" id="pTariff" value="6" step="0.1" min="0" inputmode="decimal"></div>
@@ -370,32 +389,16 @@ footer{max-width:980px;margin:18px auto 0;text-align:center;color:var(--dim);fon
       <div class="f"><label>Цена 1 л АС, ₽</label><input type="number" id="pAcPrice" value="250" step="10" min="0" inputmode="numeric"></div>
       <div class="f"><label>Вода, ₽/час</label><input type="number" id="pWater" value="0" step="1" min="0" inputmode="numeric"></div>
     </div>
-    <div class="info">Определяют отношение доход/затрата и подсказку «стоп по экономике». Применяются сразу.</div>
-    <h3>Данные · экспорт и импорт</h3>
+    <h3>Данные</h3>
     <div class="btngrid">
       <button class="ghost" id="btnCsv">⬇ Экспорт CSV</button>
       <button class="ghost" id="btnJson">💾 Экспорт JSON</button>
       <button class="ghost" id="btnImpJson">📂 Импорт JSON</button>
       <button class="ghost" id="btnImpCsv">📂 Импорт CSV</button>
     </div>
-    <div class="info">JSON — полная копия перегона. Переносите им данные между версиями и устройствами.</div>
+    <div class="info">JSON — полная копия (замеры + паспорта партий). Переносите между версиями и устройствами.</div>
     <h3>Опасная зона</h3>
     <button class="danger" id="btnReset" style="width:100%">Сброс всего</button>
-  </div>
-</div>
-
-<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-label="Установка на Android">
-  <div class="box">
-    <h2>📲 Установить как приложение <span class="sp"></span><button class="ghost x" id="installClose" title="Закрыть">✕</button></h2>
-    <div class="sub" id="installState">Проверяем окружение…</div>
-    <button class="grn" id="btnInstallNow" style="width:100%;min-height:56px;font-size:15px">📲 Установить приложение</button>
-    <h3>Если кнопка не активна — вручную</h3>
-    <ol class="steps">
-      <li>Откройте эту страницу по <b>https</b> (не как локальный файл). Бесплатно: загрузите папку с файлами на <b>tiiny.host</b>, <b>Netlify</b> или <b>GitHub Pages</b>.</li>
-      <li>В Chrome / Brave на Android нажмите меню <b>⋮</b> → <b>«Установить приложение»</b> / «Добавить на главный экран».</li>
-      <li>Запускайте с иконки <b>«Перегон»</b>: полный экран, данные сохраняются постоянно, интернет не нужен.</li>
-    </ol>
-    <div class="info">Локальный файл (content://) браузер считает «одноразовым» — поэтому данные там теряются. Установленное приложение имеет постоянное хранилище. Нужен именно .apk — оберните эту же папку в WebView (Capacitor / website→apk).</div>
   </div>
 </div>
 
@@ -413,19 +416,20 @@ const fmt=(v,d=2)=>v==null||!isFinite(v)?"—":Number(v).toFixed(d).replace(".",
 const sgn=v=>(v>0?"+":"")+fmt(v,1);
 const fmtT=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const KEY="rect_run_v12";
-const OLD_KEYS=["rect_run_v11","rect_run_v10","rect_run_v9","rect_run_v8","rect_run_v7","rect_run_v6","rect_run_v5","rect_run_v1","rect_run","peregon_run"];
+const KEY="rect_run_v13";
+const OLD_KEYS=["rect_run_v12","rect_run_v11","rect_run_v10","rect_run_v9","rect_run_v8","rect_run_v7","rect_run_v6","rect_run_v5","rect_run_v1","rect_run","peregon_run","peregon_apk"];
 let storageOK=false;try{localStorage.setItem("__p","1");localStorage.removeItem("__p");storageOK=true;}catch(e){}
-function defaultState(){return{running:false,demo:false,t0:null,measurements:[],volMode:"total",
+function defaultState(){return{running:false,demo:false,t0:null,measurements:[],batches:[],volMode:"total",stage:1,sourceBatch:null,editBatch:null,
  settings:{V:50,abv:13,yield:88,rate:2,kw:3.5,tariff:6,acPrice:250,water:0,headsPct:4,headsAbv:55,headsRate:0.3,tailsAbv:22,stopAbv:12,stopT:98,tailsBack:false,sound:true,theme:"dark"},
  cal:{t1:null,t2:null,firstAbv:62,p:748,unit:"mm",alt:0,applied:false}};}
 let S=defaultState(),undoBuf=null;
 function save(){if(!storageOK)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function migrate(o){const d=defaultState();if(!o||typeof o!=="object")return d;
- d.running=!!o.running;d.demo=!!o.demo;d.t0=o.t0||null;d.volMode=o.volMode==="interval"?"interval":"total";
+ d.running=!!o.running;d.demo=!!o.demo;d.t0=o.t0||null;d.volMode=o.volMode==="interval"?"interval":"total";d.stage=o.stage===2?2:1;d.sourceBatch=o.sourceBatch||null;
+ d.batches=Array.isArray(o.batches)?o.batches.map(b=>({id:b.id||("b"+Math.random().toString(36).slice(2)),t:+b.t||Date.now(),vol_ml:Math.max(0,num(b.vol_ml)??0),abv:clamp(num(b.abv)??0,0,96),note:String(b.note||"").slice(0,120),stage:b.stage===2?2:1})):[];
  d.measurements=Array.isArray(o.measurements)?o.measurements.filter(m=>m&&isFinite(m.t)).map(m=>({t:+m.t,t1:num(m.t1)??0,t2:num(m.t2)??0,abv:clamp(num(m.abv)??0,0,96),vol_ml:Math.max(0,num(m.vol_ml)??0),vol_est:!!m.vol_est,p:num(m.p),note:String(m.note||"").slice(0,120)})):[];
  const os=o.settings||{};
- d.settings={...d.settings,V:num(os.V)??50,abv:num(os.abv)??13,yield:clamp(num(os.yield??os.kpd)??88,50,98),rate:Math.max(.1,num(os.rate)??2),kw:num(os.kw)??3.5,tariff:num(os.tariff??os.price)??6,acPrice:num(os.acPrice)??250,water:num(os.water)??0,headsPct:clamp(num(os.headsPct)??4,0,8),headsAbv:clamp(num(os.headsAbv)??55,40,75),headsRate:Math.max(.05,num(os.headsRate)??0.3),tailsAbv:clamp(num(os.tailsAbv)??22,12,40),stopAbv:clamp(num(os.stopAbv)??12,5,20),stopT:clamp(num(os.stopT)??98,96,100),tailsBack:!!os.tailsBack,sound:os.sound!==false,theme:os.theme==="light"?"light":"dark"};
+ d.settings={...d.settings,V:num(os.V)??50,abv:num(os.abv)??13,yield:clamp(num(os.yield??os.kpd)??88,50,98),rate:Math.max(.1,num(os.rate)??2),kw:num(os.kw)??3.5,tariff:num(os.tariff??os.price)??6,acPrice:num(os.acPrice)??250,water:num(os.water)??0,headsPct:clamp(num(os.headsPct)??4,0,8),headsAbv:clamp(num(os.headsAbv)??55,40,90),headsRate:Math.max(.05,num(os.headsRate)??0.3),tailsAbv:clamp(num(os.tailsAbv)??22,12,60),stopAbv:clamp(num(os.stopAbv)??12,5,30),stopT:clamp(num(os.stopT)??98,96,100),tailsBack:!!os.tailsBack,sound:os.sound!==false,theme:os.theme==="light"?"light":"dark"};
  const oc=o.calibration||o.cal||{};
  d.cal={t1:num(oc.t1??oc.tCubeFirst),t2:num(oc.t2??oc.tVaporFirst),firstAbv:clamp(num(oc.firstAbv)??62,20,96),p:num(oc.p??oc.pressure)??748,unit:oc.unit==="hpa"?"hpa":"mm",alt:Math.max(0,num(oc.alt)??0),applied:!!(oc.applied||oc.tCubeFirst||oc.t1)};
  return d;}
@@ -445,9 +449,9 @@ const acPlan=()=>S.settings.V*S.settings.abv/100*S.settings.yield/100;
 function acCollected(){let a=0;for(const m of S.measurements)a+=m.vol_ml/1000*m.abv/100;return a;}
 function volTotal(){let v=0;for(const m of S.measurements)v+=m.vol_ml;return v;}
 const last=()=>S.measurements.length?S.measurements[S.measurements.length-1]:null;
-function phaseAt(m,acBefore){const st=S.settings;const ht=acPlan()*st.headsPct/100;
- if(m.abv<=st.stopAbv)return 4;if(m.abv<=st.tailsAbv)return 3;if(m.abv>st.headsAbv&&acBefore<ht)return 1;return 2;}
-function computePhases(){let ac=0,latch=0;const list=[];for(const m of S.measurements){const p=phaseAt(m,ac);latch=Math.max(latch,p);list.push({p,latch});ac+=m.vol_ml/1000*m.abv/100;}return{list,latch};}
+function phaseAt(m,before){const st=S.settings;const ht=acPlan()*st.headsPct/100;
+ if(m.abv<=st.stopAbv)return 4;if(m.abv<=st.tailsAbv)return 3;if(m.abv>st.headsAbv&&before<ht)return 1;return 2;}
+function computePhases(){let ac=0,l=0;const list=[];for(const m of S.measurements){const p=phaseAt(m,ac);l=Math.max(l,p);list.push({p,latch:l});ac+=m.vol_ml/1000*m.abv/100;}return{list,latch:l};}
 function economy(){const st=S.settings,cost=st.kw*st.tariff+st.water;const n=S.measurements.length;if(n<1)return{cost,ratio:null,real:false};
  const m=S.measurements[n-1],prev=n>=2?S.measurements[n-2]:null;const dt=prev?(m.t-prev.t)/1000:(m.t-(S.t0||m.t))/1000;
  if(dt<20||!m.vol_ml)return{cost,ratio:null,real:false};
@@ -462,17 +466,17 @@ function announce(p){if(!S.settings.sound)return;ensureAudio();if(!audioCtx)retu
 const PH={0:{k:"bo",name:"ЖДЁМ"},1:{k:"he",name:"ГОЛОВЫ"},2:{k:"bo",name:"ТЕЛО"},3:{k:"ta",name:"ХВОСТЫ"},4:{k:"st",name:"СТОП"}};
 function recommend(){const m=last();
  if(!S.running)return{phase:0,...PH[0],title:"Готов к запуску",hint:"Заполните параметры, внесите первые капли и нажмите СТАРТ.",tLevel:0};
- if(!m)return{phase:0,...PH[0],title:"ЖДЁМ ПЕРВЫЙ ЗАМЕР",hint:"Запишите ABV струи — программа начнёт считать.",tLevel:0};
+ if(!m)return{phase:0,...PH[0],title:"ЖДЁМ ПЕРВЫЙ ЗАМЕР",hint:"Запишите ABV струи.",tLevel:0};
  const{latch}=computePhases();const st=S.settings,ec=economy(),ac=acCollected(),left=Math.max(0,acPlan()-ac);
  const t1=corrT(m.t1,false,m.p);const tLevel=t1==null?0:(t1>=st.stopT?2:(t1>=st.stopT-1.5?1:0));
  let title,hint,phase=latch;
- if(latch===4){title="СТОП · ПРЕКРАТИТЕ ПЕРЕГОН";hint=`ABV ${fmt(m.abv,0)}% ≤ ${st.stopAbv}% — идёт вода. Осталось ${fmt(left,2)} л АС по плану.`;}
- else if(latch===3){title="СМЕНИТЕ ЁМКОСТЬ · ХВОСТЫ";hint=`ABV ${fmt(m.abv,0)}% ≤ ${st.tailsAbv}%. В кубе ещё ~${fmt(left,2)} л АС.${st.tailsBack?" Хвосты вернутся в следующий перегон.":""}`;}
- else if(latch===1){title="ГОЛОВЫ · ПОКАПЕЛЬНО";hint=`ABV ${fmt(m.abv,0)}%. Отбросьте ~${Math.round(acPlan()*st.headsPct/100/Math.max(.5,m.abv/100)*1000)} мл в отдельную тару.`;}
+ if(latch===4){title="СТОП · ПРЕКРАТИТЕ ПЕРЕГОН";hint=`ABV ${fmt(m.abv,0)}% ≤ ${st.stopAbv}%. Запишите итог во вкладке «📦 Итоги».`;}
+ else if(latch===3){title="СМЕНИТЕ ЁМКОСТЬ · ХВОСТЫ";hint=`ABV ${fmt(m.abv,0)}% ≤ ${st.tailsAbv}%. В кубе ещё ~${fmt(left,2)} л АС.`;}
+ else if(latch===1){title="ГОЛОВЫ · ПОКАПЕЛЬНО";hint=`ABV ${fmt(m.abv,0)}%. Отбросьте ~${Math.round(acPlan()*st.headsPct/100/Math.max(.5,m.abv/100)*1000)} мл.`;}
  else{title="ТЕЛО · НОРМАЛЬНЫЙ ОТБОР";hint=`ABV ${fmt(m.abv,0)}%. Накоплено ${fmt(ac,2)} из ${fmt(acPlan(),2)} л АС.`;}
- if(tLevel===2&&latch<4)hint=`⚠️ T куба привед. ${fmt(t1,1)}° ≥ ${fmt(st.stopT,1)}° — куб почти вода. ПРОВЕРЬТЕ АРЕОМЕТРОМ: если ABV низкий — стоп. `+hint;
- else if(tLevel===1&&latch<3)hint=`T куба привед. ${fmt(t1,1)}° — близко к предупреждению, проверьте ареометром. `+hint;
- if(ec.real&&ec.ratio!=null&&ec.ratio<1&&latch===3){phase=4;title="СТОП · НЕВЫГОДНО";hint=`Хвосты идут, но доход ${fmt(ec.income,0)} ₽/ч < затрат ${fmt(ec.cost,0)} ₽/ч.`;}
+ if(tLevel===2&&latch<4)hint=`⚠️ T куба привед. ${fmt(t1,1)}° — проверьте ареометром. `+hint;
+ else if(tLevel===1&&latch<3)hint=`T куба привед. ${fmt(t1,1)}° — близко к предупреждению. `+hint;
+ if(ec.real&&ec.ratio!=null&&ec.ratio<1&&latch===3){phase=4;title="СТОП · НЕВЫГОДНО";hint=`Доход ${fmt(ec.income,0)} ₽/ч < затрат ${fmt(ec.cost,0)} ₽/ч.`;}
  return{phase,...PH[phase],title,hint,tLevel};}
 function niceTicks(min,max,n){const span=max-min,step=Math.pow(10,Math.floor(Math.log10(span/n)));const err=span/n/step;const s=err>=7.5?10*step:err>=3.5?5*step:err>=1.5?2*step:step;const t=[];for(let v=Math.ceil(min/s)*s;v<=max+1e-9;v+=s)t.push(+v.toFixed(6));return t;}
 function drawChart(cv,cfg){const rect=cv.getBoundingClientRect();if(rect.width<20||rect.height<20)return;
@@ -508,15 +512,15 @@ function renderCalRead(){const r=refs(),ec=errCube(),ev=errVapor(),c=S.cal,ap=c.
  $("csT1").textContent=ap&&c.t1!=null?fmt(c.t1,1)+"°":"—";$("csT2").textContent=ap&&c.t2!=null?fmt(c.t2,1)+"°":"—";$("csAbv").textContent=ap?c.firstAbv+"%":"—";
  $("csState").textContent=ap?"применена":"не задана";$("csState").style.color=ap?"var(--ok)":"var(--dim)";
  const cr=(l,v,cls)=>`<div class="cr ${cls||""}">${l}<b>${v}</b></div>`;
- $("calRead").innerHTML=cr("Эталон кипения браги",fmt(r.wash,1)+" °C")+cr("Эталон пара",fmt(r.vapor,1)+" °C")+cr("Поправка T куба",ap&&c.t1!=null?sgn(-ec)+" °C":"—",Math.abs(ec)>5?"warn":"good")+cr("Поправка T пара",ap&&c.t2!=null?sgn(-ev)+" °C":"—","good")+cr("Вода кипит при",fmt(r.water,1)+" °C · "+fmt(r.p,0)+" мм");
+ $("calRead").innerHTML=cr("Эталон кипения",fmt(r.wash,1)+" °C")+cr("Эталон пара",fmt(r.vapor,1)+" °C")+cr("Поправка T куба",ap&&c.t1!=null?sgn(-ec)+" °C":"—",Math.abs(ec)>5?"warn":"good")+cr("Поправка T пара",ap&&c.t2!=null?sgn(-ev)+" °C":"—","good")+cr("Вода кипит",fmt(r.water,1)+" °C");
  const h=$("calHint");
- if(ap&&Math.abs(ec)>5){h.className="info warn";h.innerHTML="Поправка куба &gt; 5° — проверьте крепость браги и ввод. <b>Поправка всё равно применена.</b> Влияет только на предупреждение по T.";}
- else if(ap){h.className="info ok";h.innerHTML="<b>Поправки учтены.</b> Стоп — по ареометру; T куба — только предупреждение.";}
- else{h.className="info";h.innerHTML="Введите показания при первых каплях и нажмите «Применить».";}
+ if(ap&&Math.abs(ec)>5){h.className="info warn";h.innerHTML="Поправка куба &gt; 5° — проверьте ввод. <b>Применена.</b>";}
+ else if(ap){h.className="info ok";h.innerHTML="<b>Поправки учтены.</b> Стоп — по ареометру.";}
+ else{h.className="info";h.innerHTML="Введите показания и нажмите «Применить».";}
  updateQuick();}
 function renderCheat(){const st=S.settings,plan=acPlan();$("chHeads").textContent=st.headsPct;$("chTails").textContent=st.tailsAbv;$("chTails2").textContent=st.tailsAbv;$("chStopA").textContent=st.stopAbv;$("chHeadsMl").textContent=Math.round(plan*st.headsPct/100/0.7*1000);}
 function renderCalcInfo(){const V=num($("pV").value)??S.settings.V,abv=num($("pAbv").value)??S.settings.abv,y=clamp(num($("pYield").value)??S.settings.yield,50,98),price=num($("pAcPrice").value)??S.settings.acPrice;const ac=V*abv/100*y/100;
- $("calcInfo").innerHTML=`В браге <b>${fmt(V*abv/100,2)} л АС</b>, с КПД ${y}% план <b>${fmt(ac,2)} л</b> (${fmt(ac*price,0)} ₽). Выход при ~42% — <b>${fmt(ac/0.42,1)} л</b>.`;}
+ $("calcInfo").innerHTML=`<b>${S.stage===2?"Второй перегон (сырец)":"Первый перегон (брага)"}</b>. В партии <b>${fmt(V*abv/100,2)} л АС</b>, план с КПД ${y}% — <b>${fmt(ac,2)} л</b> (${fmt(ac*price,0)} ₽).`;}
 function renderJournal(){const tb=$("journal");if(!S.measurements.length){tb.innerHTML='<tr><td colspan="9" class="empty">замеров пока нет</td></tr>';return;}
  const{list}=computePhases();let ac=0;
  tb.innerHTML=S.measurements.map((m,i)=>{ac+=m.vol_ml/1000*m.abv/100;const p=list[i].latch,k=PH[p].k,t=(m.t-(S.t0||m.t))/1000;const t1=corrT(m.t1,false,m.p),t2=corrT(m.t2,true,m.p);
@@ -529,13 +533,23 @@ function renderMeasurePage(){const r=recommend(),m=last();$("mPhase").textConten
  $("mPhase").style.color=`var(--${r.k==="he"?"ember":r.k==="bo"?"spirit":r.k==="ta"?"flame":"tails"})`;
  $("mAbvNow").textContent=m?fmt(m.abv,0)+"%":"—";$("mAcNow").textContent=fmt(acCollected(),2);$("mVolMode").value=S.volMode;
  const gate=!S.running||S.demo;$("mGate").classList.toggle("hide",!gate);
- $("mGateText").textContent=S.demo?"Это демо-перегон. Начните собственный, чтобы записывать свои замеры.":"Перегон ещё не запущен. Нажмите «Первые капли · СТАРТ» на странице статуса.";
+ $("mGateText").textContent=S.demo?"Это демо-перегон. Начните собственный.":"Перегон ещё не запущен.";
  $("btnAdd").disabled=gate;["mT1","mT2","mAbv","mVol","mP","mNote","mVolMode"].forEach(id=>$(id).disabled=gate);}
+function renderResults(){const v=num($("rVol").value)||0,a=num($("rAbv").value)||0;const ac=v/1000*a/100;
+ $("rAc").textContent=fmt(ac,2);$("rAcHint").textContent=v&&a?`(${fmt(v/1000,2)} л × ${fmt(a,1)}%)`:"";
+ $("batchCount").textContent=S.batches.length;
+ const box=$("batchList");
+ if(!S.batches.length){box.innerHTML='<div class="empty">партий пока нет</div>';return;}
+ box.innerHTML=S.batches.slice().reverse().map(b=>{const ac=b.vol_ml/1000*b.abv/100;const d=new Date(b.t);
+  return`<div class="bcard"><div class="top"><b>${fmt(b.vol_ml/1000,2)} л</b><b style="color:var(--spirit)">${fmt(b.abv,1)}%</b><span class="tag s${b.stage}">${b.stage===2?"2-й":"1-й"}</span><span class="pill" style="margin-left:auto">АС ${fmt(ac,2)} л</span></div>
+  <div class="meta">${d.toLocaleDateString("ru-RU")} ${d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}${b.note?" · "+esc(b.note):""}</div>
+  <div class="acts"><button class="pri" data-second="${b.id}">▶ Второй перегон</button><button class="ghost" data-editb="${b.id}">✎</button><button class="ghost danger" data-delb="${b.id}">✕</button></div></div>`;}).join("");}
 function render(){const r=recommend(),st=S.settings,m=last();
  document.documentElement.dataset.theme=st.theme;
- $("btnTheme").textContent=st.theme==="dark"?"☀️":"🌙";
+ $("btnTheme").textContent=st.theme==="dark"?"☀️":"";
  $("btnSound").textContent=st.sound?"🔔":"";$("btnSound").classList.toggle("off",!st.sound);
  $("hdrPhase").textContent=PH[r.phase].name;$("hdrPhase").dataset.p=r.phase;
+ $("hdrStage").textContent=S.stage===2?"2-й":"1-й";
  $("demoNote").classList.toggle("hide",!S.demo);$("storeNote").classList.toggle("hide",storageOK);
  $("banner").className="banner on "+r.k;$("bannerTitle").textContent=r.title;$("bannerHint").textContent=r.hint;
  $("bannerAck").style.display=(r.phase>=1&&ackPhase<r.phase)?"":"none";
@@ -546,8 +560,8 @@ function render(){const r=recommend(),st=S.settings,m=last();
  $("tCubeNow").innerHTML=t1!=null?fmt(t1,1)+"<small>°C</small>":"—";$("tCubeRaw").textContent=m&&m.t1?fmt(m.t1,1)+" по прибору":"—";
  $("tVaporNow").innerHTML=t2!=null?fmt(t2,1)+"<small>°C</small>":"—";$("tVaporRaw").textContent=m&&m.t2?fmt(m.t2,1)+" по прибору":"—";
  const tw=$("tWarnBox");
- if(r.tLevel===2){tw.className="warnbox stop";tw.innerHTML=`<b>T куба привед. ${fmt(t1,1)}° ≥ ${fmt(st.stopT,1)}°.</b> Куб почти вода. Проверьте ареометром: при низком ABV — стоп. Это предупреждение, не автостоп.`;}
- else if(r.tLevel===1){tw.className="warnbox";tw.innerHTML=`T куба привед. ${fmt(t1,1)}° — близко к порогу предупреждения. Проверьте ареометром.`;}
+ if(r.tLevel===2){tw.className="warnbox stop";tw.innerHTML=`<b>T куба привед. ${fmt(t1,1)}°.</b> Проверьте ареометром: при низком ABV — стоп.`;}
+ else if(r.tLevel===1){tw.className="warnbox";tw.innerHTML=`T куба привед. ${fmt(t1,1)}° — близко к предупреждению.`;}
  else tw.className="warnbox hide";
  const ac=acCollected(),plan=acPlan();$("acNow").textContent=fmt(ac,2);$("acTotal").textContent=fmt(plan,2);
  $("pbarFill").style.width=(plan>0?clamp(100*ac/plan,0,100):0)+"%";
@@ -556,48 +570,66 @@ function render(){const r=recommend(),st=S.settings,m=last();
  const ec=economy();$("ratioNow").innerHTML=ec.ratio!=null?fmt(ec.ratio,2)+"<small>×</small>":"—";
  $("rateNow").textContent=ec.rate!=null?fmt(ec.rate,2)+" л/ч"+(ec.real?"":" · оценка"):"—";
  const ew=$("econWarn");
- if(ec.ratio==null){ew.className="warnbox";ew.innerHTML="Экономика появится после замера с объёмом и интервалом ≥ 20 с. Мощность и тариф — в настройках.";}
- else{ew.className="warnbox "+(ec.ratio<1?"stop":ec.ratio<1.5?"":"ok");ew.innerHTML=`Доход <b>${fmt(ec.income,0)} ₽/ч</b> · Затраты <b>${fmt(ec.cost,0)} ₽/ч</b> · Отношение <b>${fmt(ec.ratio,2)}×</b>${ec.real?"":" (объём оценён)"}`;}
+ if(ec.ratio==null){ew.className="warnbox";ew.innerHTML="Экономика появится после замера с объёмом.";}
+ else{ew.className="warnbox "+(ec.ratio<1?"stop":ec.ratio<1.5?"":"ok");ew.innerHTML=`Доход <b>${fmt(ec.income,0)} ₽/ч</b> · Затраты <b>${fmt(ec.cost,0)} ₽/ч</b> · <b>${fmt(ec.ratio,2)}×</b>`;}
  $("lgCube").textContent=t1!=null?fmt(t1,1)+"°":"—";$("lgVapor").textContent=t2!=null?fmt(t2,1)+"°":"—";$("lgAbv").textContent=m?fmt(m.abv,0)+"%":"—";
  $("lgStopT").textContent=fmt(st.stopT,1)+"°";$("lgTails").textContent=st.tailsAbv+"%";$("lgStopA").textContent=st.stopAbv+"%";
- renderCalRead();renderJournal();renderRecent();renderMeasurePage();renderCheat();renderCalcInfo();renderCharts();
+ renderCalRead();renderJournal();renderRecent();renderMeasurePage();renderResults();renderCheat();renderCalcInfo();renderCharts();
  if(r.phase>lastAnnounced&&S.running&&!S.demo)announce(r.phase);
  lastAnnounced=Math.max(lastAnnounced,r.phase);if(r.phase<lastAnnounced)lastAnnounced=r.phase;}
 function toast(msg,undo){const t=$("toast");$("toastMsg").textContent=msg;const u=$("toastUndo");u.classList.toggle("hide",!undo);undoBuf=undo||null;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),undo?6000:2600);}
-function readSetup(){const st=S.settings;st.V=Math.max(1,num($("pV").value)??50);st.abv=clamp(num($("pAbv").value)??13,0.5,25);st.yield=clamp(num($("pYield").value)??88,50,98);st.rate=Math.max(.1,num($("pRate").value)??2);st.kw=Math.max(.1,num($("pKw").value)??3.5);st.tariff=Math.max(0,num($("pTariff").value)??6);st.acPrice=Math.max(0,num($("pAcPrice").value)??250);st.water=Math.max(0,num($("pWater").value)??0);}
+function readSetup(){const st=S.settings;st.V=Math.max(.1,num($("pV").value)??50);st.abv=clamp(num($("pAbv").value)??13,0.5,96);st.yield=clamp(num($("pYield").value)??88,50,98);st.rate=Math.max(.1,num($("pRate").value)??2);st.kw=Math.max(.1,num($("pKw").value)??3.5);st.tariff=Math.max(0,num($("pTariff").value)??6);st.acPrice=Math.max(0,num($("pAcPrice").value)??250);st.water=Math.max(0,num($("pWater").value)??0);}
 function syncCalInputs(){const c=S.cal;if(c.t1!=null)$("cT1").value=c.t1;if(c.t2!=null)$("cT2").value=c.t2;$("cFirstAbv").value=c.firstAbv;$("cP").value=c.p;$("cPUnit").value=c.unit;$("cAlt").value=c.alt;}
 function applyCal(silent){const c=S.cal;c.t1=num($("cT1").value);c.t2=num($("cT2").value);c.firstAbv=clamp(num($("cFirstAbv").value)??62,20,96);c.p=num($("cP").value)??748;c.unit=$("cPUnit").value;c.alt=Math.max(0,num($("cAlt").value)??0);c.applied=c.t1!=null||c.t2!=null;save();render();
- if(!silent){closeModal("calModal");toast(Math.abs(errCube())>5?"Поправка куба >5° — проверьте ввод. Калибровка применена ✓":"Калибровка применена ✓");}}
-function startRun(){ensureAudio();readSetup();if(S.demo&&!confirm("Это демо-данные. Начать новый перегон и удалить пример?"))return;
- S.demo=false;S.running=true;S.t0=Date.now();S.measurements=[];lastAnnounced=0;ackPhase=0;applyCal(true);save();render();setPage("measure");toast("Старт! Записывайте замеры здесь.");}
-function addMeasure(){try{if(!S.running||S.demo){toast("Сначала начните свой перегон.");return;}
- const abv=num($("mAbv").value);if(abv==null){toast("Введите ABV струи — это главное поле.");$("mAbv").focus();return;}
- if(abv<0||abv>96){toast("ABV должен быть 0–96%.");$("mAbv").focus();return;}
+ if(!silent){closeModal("calModal");toast("Калибровка применена ✓");}}
+function startRun(){ensureAudio();readSetup();if(S.demo&&!confirm("Это демо. Начать новый перегон?"))return;
+ S.demo=false;S.running=true;S.t0=Date.now();S.measurements=[];lastAnnounced=0;ackPhase=0;applyCal(true);save();render();setPage("measure");toast("Старт! Записывайте замеры.");}
+function startSecond(id){const b=S.batches.find(x=>x.id===id);if(!b)return;
+ if(S.running&&!confirm("Текущий перегон будет завершён и сброшен. Начать второй перегон из паспорта?"))return;
+ $("pV").value=(b.vol_ml/1000).toFixed(2);$("pAbv").value=b.abv;S.stage=2;S.sourceBatch=id;
+ readSetup();S.demo=false;S.running=true;S.t0=Date.now();S.measurements=[];lastAnnounced=0;ackPhase=0;applyCal(true);save();render();setPage("measure");toast("Второй перегон из паспорта: "+fmt(b.vol_ml/1000,2)+" л × "+fmt(b.abv,1)+"%");}
+function addMeasure(){try{if(!S.running||S.demo){toast("Сначала начните перегон.");return;}
+ const abv=num($("mAbv").value);if(abv==null){toast("Введите ABV струи.");$("mAbv").focus();return;}
+ if(abv<0||abv>96){toast("ABV 0–96%.");return;}
  const t1=num($("mT1").value),t2=num($("mT2").value);
- if((t1!=null&&(t1<0||t1>110))||(t2!=null&&(t2<0||t2>110))){toast("Температура 0–110 °C.");return;}
+ if((t1!=null&&(t1<0||t1>110))||(t2!=null&&(t2<0||t2>110))){toast("T 0–110 °C.");return;}
  const mode=$("mVolMode").value;S.volMode=mode;let input=num($("mVol").value),vol,est=false;const prevTotal=volTotal();
  if(input==null||input<=0){const prev=last();const dt=prev?(Date.now()-prev.t)/1000:(Date.now()-S.t0)/1000;const{list}=computePhases();const ph=list.length?list[list.length-1].latch:1;const rate=ph===1?S.settings.headsRate:S.settings.rate;vol=Math.max(0,Math.round(rate*Math.max(1,dt)/3600*1000));est=true;}
  else if(mode==="total"){vol=Math.max(0,input-prevTotal);}else{vol=input;}
  const p=num($("mP").value);
  S.measurements.push({t:Date.now(),t1:t1??0,t2:t2??0,abv,vol_ml:vol,vol_est:est,p,note:$("mNote").value.trim().slice(0,120)});
  ["mT1","mT2","mAbv","mVol","mP","mNote"].forEach(id=>$(id).value="");
- save();render();toast(`Замер №${S.measurements.length} записан ✓ (${Math.round(vol)} мл интервал)`);$("mAbv").focus();
-}catch(e){toast("Ошибка записи: "+e.message);}}
+ save();render();toast(`Замер №${S.measurements.length} ✓ (${Math.round(vol)} мл)`);$("mAbv").focus();
+}catch(e){toast("Ошибка: "+e.message);}}
 function deleteMeasure(i){const m=S.measurements[i];if(!m)return;S.measurements.splice(i,1);const{latch}=computePhases();lastAnnounced=latch;ackPhase=Math.max(ackPhase,latch);save();render();
- toast(`Замер №${i+1} удалён`,()=>{S.measurements.splice(i,0,m);save();render();toast("Замер восстановлен");});}
-function resetAll(){const ans=prompt("Для сброса всех данных введите слово: СБРОС");if(ans!=="СБРОС")return;const snap=JSON.stringify(S);S=defaultState();S.settings.theme=document.documentElement.dataset.theme;lastAnnounced=0;ackPhase=0;fillSetup();save();render();setPage("status");closeModal("settingsModal");
- toast("Все данные сброшены",()=>{S=migrate(JSON.parse(snap));fillSetup();save();render();toast("Данные восстановлены");});}
+ toast(`Замер №${i+1} удалён`,()=>{S.measurements.splice(i,0,m);save();render();});}
+function saveResult(){const v=num($("rVol").value),a=num($("rAbv").value);
+ if(v==null||v<=0){toast("Введите объём продукта, мл.");return;}
+ if(a==null||a<0||a>96){toast("Крепость 0–96%.");return;}
+ const note=$("rNote").value.trim().slice(0,120);
+ if(S.editBatch){const b=S.batches.find(x=>x.id===S.editBatch);if(b){b.vol_ml=v;b.abv=a;b.note=note;}S.editBatch=null;toast("Паспорт обновлён ✓");}
+ else{S.batches.push({id:"b"+Date.now().toString(36),t:Date.now(),vol_ml:v,abv:a,note,stage:S.stage});toast("Паспорт сохранён ✓ АС "+fmt(v/1000*a/100,2)+" л");}
+ $("rVol").value="";$("rAbv").value="";$("rNote").value="";save();render();}
+function fillFromRun(){const v=volTotal();if(!v){toast("Нет замеров с объёмом.");return;}
+ const ac=acCollected();const avg=v?ac/(v/1000)*100:0;
+ $("rVol").value=Math.round(v);$("rAbv").value=avg.toFixed(1);$("rNote").value=(S.stage===2?"2-й перегон, ":"1-й перегон, ")+"средняя крепость";renderResults();toast("Подставлено из текущего перегона");}
+function editBatch(id){const b=S.batches.find(x=>x.id===id);if(!b)return;S.editBatch=id;$("rVol").value=b.vol_ml;$("rAbv").value=b.abv;$("rNote").value=b.note;renderResults();window.scrollTo({top:0,behavior:"smooth"});toast("Редактирование паспорта");}
+function deleteBatch(id){const i=S.batches.findIndex(x=>x.id===id);if(i<0)return;const b=S.batches[i];S.batches.splice(i,1);save();render();
+ toast("Паспорт удалён",()=>{S.batches.splice(i,0,b);save();render();});}
+function resetAll(){const ans=prompt("Для сброса введите: СБРОС");if(ans!=="СБРОС")return;const snap=JSON.stringify(S);S=defaultState();S.settings.theme=document.documentElement.dataset.theme;lastAnnounced=0;ackPhase=0;fillSetup();save();render();setPage("status");closeModal("settingsModal");
+ toast("Сброшено",()=>{S=migrate(JSON.parse(snap));fillSetup();save();render();});}
 function loadDemo(){S=defaultState();S.demo=true;S.running=true;S.volMode="interval";S.cal={t1:89.5,t2:81.9,firstAbv:62,p:748,unit:"mm",alt:0,applied:true};
  const t0=Date.now()-95*60000;S.t0=t0;
  const rows=[[0,89.5,81.9,70,120],[8,90.1,82.6,64,180],[16,90.8,83.3,60,320],[25,91.5,84.0,57,340],[34,92.1,84.7,54,360],[44,92.7,85.3,51,360],[55,93.2,85.9,47,350],[67,93.7,86.5,43,330],[80,94.2,87.0,38,300],[93,94.6,87.5,33,260]];
  S.measurements=rows.map(r=>({t:t0+r[0]*60000,t1:r[1],t2:r[2],abv:r[3],vol_ml:r[4],vol_est:false,p:748,note:""}));
+ S.batches=[{id:"demo1",t:t0-86400000,vol_ml:8500,abv:35,note:"тело, 1-й перегон",stage:1}];
  lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;fillSetup();save();render();}
 function fillSetup(){const st=S.settings;$("pV").value=st.V;$("pAbv").value=st.abv;$("pYield").value=st.yield;$("pRate").value=st.rate;$("pKw").value=st.kw;$("pTariff").value=st.tariff;$("pAcPrice").value=st.acPrice;$("pWater").value=st.water;
  $("aHeadsPct").value=st.headsPct;$("aTailsAbv").value=st.tailsAbv;$("aStopAbv").value=st.stopAbv;$("aStopT").value=st.stopT;$("aHeadsAbv").value=st.headsAbv;$("aHeadsRate").value=st.headsRate;$("aTailsBack").checked=st.tailsBack;
  $("vHeadsPct").textContent=st.headsPct+"%";$("vTailsAbv").textContent=st.tailsAbv+"%";$("vStopAbv").textContent=st.stopAbv+"%";$("vStopT").textContent=fmt(st.stopT,1);
  syncCalInputs();checkThr();}
 function checkThr(){const st=S.settings;const ok=st.stopAbv<st.tailsAbv&&st.tailsAbv<st.headsAbv;
- $("thrWarn").innerHTML=ok?"Порядок порогов верный: стоп "+st.stopAbv+"% &lt; хвосты "+st.tailsAbv+"% &lt; головы "+st.headsAbv+"%.":"⚠️ Нарушен порядок: стоп &lt; хвосты &lt; порог голов.";
+ $("thrWarn").innerHTML=ok?"Порядок верный: стоп "+st.stopAbv+"% &lt; хвосты "+st.tailsAbv+"% &lt; головы "+st.headsAbv+"%.":"⚠️ Нарушен порядок: стоп &lt; хвосты &lt; головы.";
  $("thrWarn").className=ok?"info ok":"info warn";}
 function download(name,content,type){const blob=new Blob([content],{type});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
 function exportCsv(){if(!S.measurements.length){toast("Нет замеров");return;}const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
@@ -605,7 +637,7 @@ function exportCsv(){if(!S.measurements.length){toast("Нет замеров");r
  S.measurements.forEach((m,i)=>{ac+=m.vol_ml/1000*m.abv/100;const t1=corrT(m.t1,false,m.p),t2=corrT(m.t2,true,m.p);
   rows.push([i+1,Math.round((m.t-(S.t0||m.t))/1000),m.abv,m.t1||"",m.t2||"",t1!=null?t1.toFixed(1):"",t2!=null?t2.toFixed(1):"",Math.round(m.vol_ml),m.vol_est?1:0,ac.toFixed(3),m.note.replace(/[\r\n]+/g," ")].map(q).join(","));});
  download("peregon_"+new Date().toISOString().slice(0,10)+".csv","﻿"+rows.join("\r\n"),"text/csv;charset=utf-8");toast("CSV сохранён");}
-function exportJson(){download("peregon_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(S,null,1),"application/json");toast("JSON сохранён — полная копия");}
+function exportJson(){download("peregon_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(S,null,1),"application/json");toast("JSON сохранён");}
 let importKind="json";
 function pickFile(k){importKind=k;$("fileInput").value="";$("fileInput").click();}
 function importCsv(text){text=text.replace(/^﻿/,"");const lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)throw new Error("пустой CSV");
@@ -613,67 +645,51 @@ function importCsv(text){text=text.replace(/^﻿/,"");const lines=text.split(/\r
  const parse=line=>{const out=[];let cur="",inq=false;for(let i=0;i<line.length;i++){const ch=line[i];if(inq){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else inq=false;}else cur+=ch;}else if(ch==='"')inq=true;else if(ch===delim){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out;};
  const head=parse(lines[0]).map(h=>h.toLowerCase());const find=(...k)=>head.findIndex(h=>k.some(x=>h.includes(x)));
  const iT=find("время","time","сек"),iA=find("abv","крепость"),i1=find("t_куба_прибор","t куба","куба"),i2=find("t_пара_прибор","t пара","пара"),iV=find("объём","объем","vol"),iN=find("коммент","note");
- if(iA<0)throw new Error("не найдена колонка ABV");const ms=[];let maxSec=0;
+ if(iA<0)throw new Error("нет колонки ABV");const ms=[];let maxSec=0;
  for(let i=1;i<lines.length;i++){const c=parse(lines[i]);const abv=num(c[iA]);if(abv==null)continue;const sec=iT>=0?(num(c[iT])??0):i*600;maxSec=Math.max(maxSec,sec);
   ms.push({sec,abv:clamp(abv,0,96),t1:i1>=0?(num(c[i1])??0):0,t2:i2>=0?(num(c[i2])??0):0,vol:Math.max(0,iV>=0?(num(c[iV])??0):0),note:iN>=0?String(c[iN]||"").slice(0,120):""});}
- if(!ms.length)throw new Error("нет строк с ABV");
- if(S.running&&!S.demo&&S.measurements.length&&!confirm("Заменить текущие замеры данными из CSV?"))return;
+ if(!ms.length)throw new Error("нет строк");
+ if(S.running&&!S.demo&&S.measurements.length&&!confirm("Заменить замеры из CSV?"))return;
  const t0=Date.now()-maxSec*1000;S.demo=false;S.running=true;S.t0=t0;S.volMode="interval";
  S.measurements=ms.map(m=>({t:t0+m.sec*1000,t1:m.t1,t2:m.t2,abv:m.abv,vol_ml:m.vol,vol_est:false,p:null,note:m.note}));
- lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;save();render();toast("CSV импортирован: "+ms.length+" замеров");}
-function openModal(id){$(id).classList.add("on");if(id==="calModal"){syncCalInputs();renderCalRead();}if(id==="installModal")refreshInstall();}
+ lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;save();render();toast("CSV импортирован: "+ms.length);}
+function openModal(id){$(id).classList.add("on");if(id==="calModal"){syncCalInputs();renderCalRead();}}
 function closeModal(id){$(id).classList.remove("on");}
-function setPage(p){$("pageStatus").classList.toggle("hide",p!=="status");$("pageMeasure").classList.toggle("hide",p!=="measure");
- $("navStatus").classList.toggle("on",p==="status");$("navMeasure").classList.toggle("on",p==="measure");
+function setPage(p){$("pageStatus").classList.toggle("hide",p!=="status");$("pageMeasure").classList.toggle("hide",p!=="measure");$("pageResults").classList.toggle("hide",p!=="results");
+ $("navStatus").classList.toggle("on",p==="status");$("navMeasure").classList.toggle("on",p==="measure");$("navResults").classList.toggle("on",p==="results");
  window.scrollTo({top:0,behavior:"smooth"});if(p==="measure"&&S.running&&!S.demo)setTimeout(()=>$("mAbv").focus(),350);}
 function setTab(t){activeTab=t;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
  $("wrapTemp").classList.toggle("hide",t!=="temp");$("wrapAbv").classList.toggle("hide",t!=="abv");$("wrapTbl").classList.toggle("hide",t!=="tbl");
  requestAnimationFrame(()=>renderCharts(true));}
 function loadDemoExit(){S=defaultState();S.settings.theme=document.documentElement.dataset.theme;lastAnnounced=0;ackPhase=0;fillSetup();save();render();setPage("status");}
-/* ---- PWA / install ---- */
-let deferredPrompt=null;
-const isStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-const isSecure=location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1";
-function refreshInstall(){
- const el=$("installState"),btn=$("btnInstallNow");
- if(isStandalone){el.innerHTML="✅ Уже запущено как установленное приложение.";btn.disabled=true;btn.textContent="✅ Установлено";return;}
- if(deferredPrompt){el.innerHTML="Готово к установке. Нажмите кнопку — появится системный диалог Android.";btn.disabled=false;btn.textContent="📲 Установить приложение";return;}
- if(isSecure){el.innerHTML="Страница по HTTPS, но браузер ещё не предложил установку. Откройте меню ⋮ → «Установить приложение». Если пункта нет — обновите страницу.";btn.disabled=false;btn.textContent="📲 Попробовать установить";return;}
- el.innerHTML="⚠️ Сейчас страница открыта как локальный файл ("+location.protocol+"). Установка и постоянное хранилище доступны только по HTTPS. Выложите папку с файлами на бесплатный хостинг и откройте ссылку.";
- btn.disabled=true;btn.textContent="📲 Недоступно для локального файла";
-}
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;refreshInstall();$("btnInstallApp").classList.remove("hide");});
-window.addEventListener("appinstalled",()=>{deferredPrompt=null;refreshInstall();toast("Приложение установлено ✓");});
-$("btnInstallNow").addEventListener("click",async()=>{
- if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice;deferredPrompt=null;refreshInstall();if(r.outcome==="accepted")toast("Установка запущена ✓");return;}
- if(isSecure){toast("Откройте меню ⋮ → «Установить приложение»");return;}
- toast("Нужен HTTPS-хостинг — см. шаги ниже");
-});
-if("serviceWorker" in navigator&&isSecure){navigator.serviceWorker.register("sw.js").catch(()=>{});}
-if(isStandalone)$("btnInstallApp").classList.add("hide");
-/* ---- events ---- */
 $("toastUndo").addEventListener("click",()=>{if(undoBuf){undoBuf();undoBuf=null;}$("toast").classList.remove("on");render();});
-["calModal","settingsModal","installModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))closeModal(id);}));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("calModal");closeModal("settingsModal");closeModal("installModal");}});
+["calModal","settingsModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))closeModal(id);}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("calModal");closeModal("settingsModal");}});
 $("btnOpenCal").addEventListener("click",()=>openModal("calModal"));
 $("btnStripEdit").addEventListener("click",()=>openModal("calModal"));
 $("btnOpenSettings").addEventListener("click",()=>openModal("settingsModal"));
-$("btnInstallApp").addEventListener("click",()=>openModal("installModal"));
 $("calModalClose").addEventListener("click",()=>closeModal("calModal"));
 $("settingsClose").addEventListener("click",()=>closeModal("settingsModal"));
-$("installClose").addEventListener("click",()=>closeModal("installModal"));
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
 $("navStatus").addEventListener("click",()=>setPage("status"));
 $("navMeasure").addEventListener("click",()=>setPage("measure"));
+$("navResults").addEventListener("click",()=>setPage("results"));
 $("btnQuickMeasure").addEventListener("click",()=>setPage("measure"));
+$("btnToResults").addEventListener("click",()=>{fillFromRun();setPage("results");});
 $("btnGoStart").addEventListener("click",()=>{if(S.demo)loadDemoExit();else{setPage("status");$("setupCard").scrollIntoView({behavior:"smooth"});}});
 $("btnDemoExit").addEventListener("click",loadDemoExit);
-$("btnStart").addEventListener("click",startRun);
+$("btnStart").addEventListener("click",()=>{S.stage=1;S.sourceBatch=null;startRun();});
 $("btnCal").addEventListener("click",()=>applyCal(false));
 $("btnCalClear").addEventListener("click",()=>{S.cal={t1:null,t2:null,firstAbv:62,p:748,unit:"mm",alt:0,applied:false};$("cT1").value="";$("cT2").value="";$("cFirstAbv").value=62;$("cP").value=748;$("cPUnit").value="mm";$("cAlt").value=0;save();render();toast("Калибровка сброшена");});
 $("btnAdd").addEventListener("click",addMeasure);
 $("mVolMode").addEventListener("change",()=>{S.volMode=$("mVolMode").value;save();});
 ["mT1","mT2","mAbv","mVol","mP","mNote"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addMeasure();}}));
+$("btnSaveResult").addEventListener("click",saveResult);
+$("btnFillFromRun").addEventListener("click",fillFromRun);
+["rVol","rAbv"].forEach(id=>$(id).addEventListener("input",renderResults));
+$("batchList").addEventListener("click",e=>{const s=e.target.closest("[data-second]");if(s){startSecond(s.dataset.second);return;}
+ const ed=e.target.closest("[data-editb]");if(ed){editBatch(ed.dataset.editb);return;}
+ const d=e.target.closest("[data-delb]");if(d){deleteBatch(d.dataset.delb);return;}});
 $("btnReset").addEventListener("click",resetAll);
 $("btnCsv").addEventListener("click",exportCsv);
 $("btnJson").addEventListener("click",exportJson);
@@ -682,11 +698,11 @@ $("btnImpJson").addEventListener("click",()=>pickFile("json"));
 $("btnImpCsv").addEventListener("click",()=>pickFile("csv"));
 $("fileInput").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
  rd.onload=()=>{try{if(importKind==="json"){const o=JSON.parse(rd.result);if(!o||!Array.isArray(o.measurements))throw new Error("нет замеров");
-  if(S.running&&!S.demo&&S.measurements.length&&!confirm("Заменить текущий перегон данными из файла?"))return;
-  S=migrate(o);S.demo=false;lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;fillSetup();save();render();closeModal("settingsModal");toast("JSON импортирован: "+S.measurements.length+" замеров");}
+  if(S.running&&!S.demo&&S.measurements.length&&!confirm("Заменить текущие данные?"))return;
+  S=migrate(o);S.demo=false;lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;fillSetup();save();render();closeModal("settingsModal");toast("JSON импортирован");}
   else{importCsv(String(rd.result));closeModal("settingsModal");}}catch(err){toast("Ошибка импорта: "+err.message);}};
  rd.readAsText(f);});
-$("banner").addEventListener("click",()=>{ackPhase=Math.max(ackPhase,recommend().phase);render();toast("Повтор сигнала выключен для этой фазы");});
+$("banner").addEventListener("click",()=>{ackPhase=Math.max(ackPhase,recommend().phase);render();toast("Повтор сигнала выключен");});
 $("btnSound").addEventListener("click",()=>{S.settings.sound=!S.settings.sound;ensureAudio();save();render();toast(S.settings.sound?"Звук включён":"Звук выключен");});
 $("btnTheme").addEventListener("click",()=>{S.settings.theme=S.settings.theme==="dark"?"light":"dark";save();render();renderCharts(true);});
 document.addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){deleteMeasure(+d.dataset.del);return;}ensureAudio();},{passive:true});
@@ -694,7 +710,7 @@ document.addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(
 ["pV","pAbv","pYield","pRate","pKw","pTariff","pAcPrice","pWater"].forEach(id=>$(id).addEventListener("change",()=>{readSetup();save();render();}));
 const liveRange=(id,vid,key,f)=>$(id).addEventListener("input",()=>{S.settings[key]=num($(id).value);$(vid).textContent=f(S.settings[key]);checkThr();save();render();});
 liveRange("aHeadsPct","vHeadsPct","headsPct",v=>v+"%");liveRange("aTailsAbv","vTailsAbv","tailsAbv",v=>v+"%");liveRange("aStopAbv","vStopAbv","stopAbv",v=>v+"%");liveRange("aStopT","vStopT","stopT",v=>fmt(v,1));
-$("aHeadsAbv").addEventListener("change",()=>{S.settings.headsAbv=clamp(num($("aHeadsAbv").value)??55,40,75);checkThr();save();render();});
+$("aHeadsAbv").addEventListener("change",()=>{S.settings.headsAbv=clamp(num($("aHeadsAbv").value)??55,40,90);checkThr();save();render();});
 $("aHeadsRate").addEventListener("change",()=>{S.settings.headsRate=Math.max(.05,num($("aHeadsRate").value)??0.3);save();});
 $("aTailsBack").addEventListener("change",()=>{S.settings.tailsBack=$("aTailsBack").checked;save();render();});
 ["cT1","cT2","cFirstAbv","cP","cAlt"].forEach(id=>$(id).addEventListener("input",()=>{const c=S.cal;c.t1=num($("cT1").value);c.t2=num($("cT2").value);c.firstAbv=clamp(num($("cFirstAbv").value)??62,20,96);c.p=num($("cP").value)??748;c.alt=Math.max(0,num($("cAlt").value)??0);renderCalRead();}));
@@ -704,10 +720,9 @@ setInterval(()=>{const t=S.t0?fmtT((Date.now()-S.t0)/1000):"00:00:00";$("hdrTime
 setInterval(()=>{if(!S.running||S.demo)return;const r=recommend();if(r.phase>=3&&ackPhase<r.phase&&S.settings.sound&&document.visibilityState==="visible")announce(r.phase);},45000);
 setInterval(()=>{if(S.running)render();},5000);
 let rsz;window.addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(()=>renderCharts(true),150);});
-window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{const o=JSON.parse(e.newValue);if((o.t0||0)>=(S.t0||0)){S=migrate(o);fillSetup();render();toast("Синхронизировано из другой вкладки");}}catch(err){}}});
-window.addEventListener("beforeunload",e=>{if(S.running&&!S.demo&&!storageOK&&S.measurements.length){e.preventDefault();e.returnValue="";}});
-(function init(){const had=loadBest();if(!had||(!S.running&&!S.measurements.length))loadDemo();else{fillSetup();lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;}
- render();setTab("temp");refreshInstall();setTimeout(()=>renderCharts(true),120);})();
+window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{const o=JSON.parse(e.newValue);if((o.t0||0)>=(S.t0||0)){S=migrate(o);fillSetup();render();}}catch(err){}}});
+(function init(){const had=loadBest();if(!had||(!S.running&&!S.measurements.length&&!S.batches.length))loadDemo();else{fillSetup();lastAnnounced=computePhases().latch;ackPhase=lastAnnounced;}
+ render();setTab("temp");setTimeout(()=>renderCharts(true),120);})();
 </script>
 </body>
 </html>
