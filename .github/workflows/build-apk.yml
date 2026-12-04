@@ -1,0 +1,210 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Assemble Android project
+        run: |
+          set -e
+          mkdir -p app/src/main/java/ru/peregon/app
+          mkdir -p app/src/main/assets
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/mipmap-anydpi-v26
+
+          cp index.html app/src/main/assets/index.html
+          cp manifest.webmanifest app/src/main/assets/ 2>/dev/null || true
+          cp sw.js app/src/main/assets/ 2>/dev/null || true
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "Peregon"
+          include ":app"
+          EOF
+
+          cat > build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          EOF
+
+          cat > gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+          android {
+            namespace 'ru.peregon.app'
+            compileSdk 34
+            defaultConfig {
+              applicationId "ru.peregon.app"
+              minSdk 26
+              targetSdk 34
+              versionCode 1
+              versionName "1.0"
+            }
+            compileOptions {
+              sourceCompatibility JavaVersion.VERSION_17
+              targetCompatibility JavaVersion.VERSION_17
+            }
+          }
+          dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application
+              android:label="Перегон"
+              android:icon="@mipmap/ic_launcher"
+              android:roundIcon="@mipmap/ic_launcher"
+              android:theme="@style/Theme.Peregon"
+              android:allowBackup="true">
+              <activity
+                android:name=".MainActivity"
+                android:exported="true"
+                android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/java/ru/peregon/app/MainActivity.java <<'EOF'
+          package ru.peregon.app;
+
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import androidx.webkit.WebViewAssetLoader;
+
+          public class MainActivity extends Activity {
+            private WebView w;
+
+            @Override
+            protected void onCreate(Bundle s) {
+              super.onCreate(s);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              w = new WebView(this);
+              w.getSettings().setJavaScriptEnabled(true);
+              w.getSettings().setDomStorageEnabled(true);
+              w.getSettings().setDatabaseEnabled(true);
+              w.getSettings().setMediaPlaybackRequiresUserGesture(false);
+              w.getSettings().setUserAgentString(
+                  w.getSettings().getUserAgentString() + " PeregonApp/1.0");
+              final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
+                  .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                  .build();
+              w.setWebViewClient(new WebViewClient() {
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                  return loader.shouldInterceptRequest(r.getUrl());
+                }
+                @Override
+                public void onPageFinished(WebView v, String url) {
+                  v.evaluateJavascript(
+                    "try{var b=document.getElementById('btnInstallApp');if(b)b.classList.add('hide');}catch(e){}",
+                    null);
+                }
+              });
+              setContentView(w);
+              w.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+            }
+
+            @Override
+            public void onBackPressed() {
+              if (w != null && w.canGoBack()) w.goBack();
+              else super.onBackPressed();
+            }
+
+            @Override
+            protected void onDestroy() {
+              if (w != null) w.destroy();
+              super.onDestroy();
+            }
+          }
+          EOF
+
+          cat > app/src/main/res/values/themes.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <style name="Theme.Peregon" parent="android:Theme.Material.NoActionBar">
+              <item name="android:statusBarColor">#0c0a07</item>
+              <item name="android:navigationBarColor">#0c0a07</item>
+              <item name="android:windowBackground">#0c0a07</item>
+            </style>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/values/colors.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources><color name="ic_bg">#0c0a07</color></resources>
+          EOF
+
+          cat > app/src/main/res/drawable/ic_fg.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+            android:width="108dp" android:height="108dp"
+            android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#ff7a1a" android:pathData="M54,26a16,16 0 1,0 0.1,0z" />
+            <path android:fillColor="#ffb020" android:pathData="M48,32a6,6 0 1,0 0.1,0z" />
+            <path android:fillColor="#ff7a1a" android:pathData="M50,58h8v14a4,4 0 0,1 -8,0z" />
+            <path android:fillColor="#5c4a30" android:pathData="M34,78h40v4a2,2 0 0,1 -2,2h-36a2,2 0 0,1 -2,-2z" />
+          </vector>
+          EOF
+
+          cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/ic_bg" />
+            <foreground android:drawable="@drawable/ic_fg" />
+          </adaptive-icon>
+          EOF
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: peregon-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish release
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" \
+            app/build/outputs/apk/debug/app-debug.apk \
+            --title "Перегон · APK" \
+            --notes "Автоматическая сборка приложения."
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
