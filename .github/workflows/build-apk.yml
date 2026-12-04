@@ -23,19 +23,6 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Persistent signing key
-        run: |
-          if [ ! -f peregon.jks ]; then
-            keytool -genkeypair -v -keystore peregon.jks -alias peregon \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass peregon123 -keypass peregon123 -dname "CN=Peregon"
-            git config user.name "github-actions"
-            git config user.email "actions@github.com"
-            git add peregon.jks
-            git commit -m "persistent signing key"
-            git push
-          fi
-
       - name: Assemble project
         run: |
           set -e
@@ -69,18 +56,6 @@ jobs:
               targetSdk 34
               versionCode (project.findProperty('vcode') ?: '1').toInteger()
               versionName "1." + (project.findProperty('vcode') ?: '1')
-            }
-            signingConfigs {
-              persist {
-                storeFile rootProject.file("peregon.jks")
-                storePassword "peregon123"
-                keyAlias "peregon"
-                keyPassword "peregon123"
-              }
-            }
-            buildTypes {
-              debug { signingConfig signingConfigs.persist }
-              release { signingConfig signingConfigs.persist; minifyEnabled false }
             }
             compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
@@ -171,6 +146,6 @@ jobs:
         run: |
           gh release create "v1.0.${{ github.run_number }}" \
             app/build/outputs/apk/debug/app-debug.apk \
-            --title "Перегон · APK" --notes "Обновление: страница Итоги и второй перегон."
+            --title "Перегон · APK" --notes "Сборка"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
