@@ -19,24 +19,131 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
 
-      - name: Assemble Android project
+      - name: Assemble project
         run: |
           set -e
-          mkdir -p app/src/main/java/ru/peregon/app
-          mkdir -p app/src/main/assets
-          mkdir -p app/src/main/res/values
-          mkdir -p app/src/main/res/drawable
-          mkdir -p app/src/main/res/mipmap-anydpi-v26
+          mkdir -p app/src/main/java/ru/peregon/app app/src/main/assets
+          mkdir -p app/src/main/res/values app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
 
-          cp index.html app/src/main/assets/index.html
-          cp manifest.webmanifest app/src/main/assets/ 2>/dev/null || true
-          cp sw.js app/src/main/assets/ 2>/dev/null || true
+          if [ -f index.html ]; then
+            cp index.html app/src/main/assets/index.html
+          else
+            cat > app/src/main/assets/index.html <<'HTMLEOF'
+          <!doctype html><html lang="ru"><head><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Перегон</title><style>
+          :root{--bg:#0c0a07;--s:#1e1811;--o:#352b1d;--l:#5c4a30;--t:#f7efe2;--m:#b3a289;--c:#ff7a1a;--f:#ffb020;--g:#3ddc84;--v:#22d3ee;--p:#c084fc;--b:#ff4d42}
+          *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:15px/1.5 system-ui,sans-serif;padding:12px}
+          .wrap{max-width:900px;margin:0 auto}h1{font-size:18px;color:var(--f)}h2{font-size:12px;color:var(--f);text-transform:uppercase;margin:14px 0 8px;border-bottom:1px solid var(--l);padding-bottom:6px}
+          .card{background:var(--s);border:1px solid var(--l);border-radius:12px;padding:12px;margin-bottom:12px}
+          .row{display:flex;gap:8px;flex-wrap:wrap}.f{flex:1;min-width:120px;display:flex;flex-direction:column;gap:4px}
+          label{font-size:10px;color:var(--m);text-transform:uppercase}input,select{background:var(--o);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:10px;font-size:15px;width:100%;min-height:44px}
+          button{background:var(--o);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:10px 14px;min-height:44px;font-weight:700;cursor:pointer}
+          button.pri{background:linear-gradient(120deg,var(--c),var(--f));color:#170c03;border:0}button.grn{background:var(--g);color:#04140a;border:0}
+          .ban{padding:14px;border-radius:12px;border:2px solid var(--g);color:var(--g);font-weight:800;font-size:18px;text-align:center;margin-bottom:12px}
+          .ban.he{border-color:var(--b);color:var(--b)}.ban.ta{border-color:var(--f);color:var(--f)}.ban.st{border-color:var(--p);color:var(--p)}
+          .ban small{display:block;font-size:12px;font-weight:400;color:var(--m)}
+          .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+          .st{background:var(--o);border-radius:10px;padding:10px}.st .l{font-size:10px;color:var(--m);text-transform:uppercase}.st .v{font-size:22px;font-weight:800;font-family:monospace}
+          table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px;border-bottom:1px solid var(--l);text-align:left;font-family:monospace}
+          canvas{width:100%;height:200px;background:#151009;border:1px solid var(--l);border-radius:10px}
+          .hide{display:none}.bar{height:12px;background:var(--o);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--f))}
+          </style></head><body><div class="wrap">
+          <h1>Перегон · прямоток</h1>
+          <div class="ban" id="ban">—<small id="banH"></small></div>
+          <div class="card" id="setup"><h2>Партии</h2><div class="row">
+          <div class="f"><label>Объём, л</label><input id="pV" type="number" value="50"></div>
+          <div class="f"><label>Крепость, %</label><input id="pAbv" type="number" value="13"></div>
+          <div class="f"><label>КПД, %</label><input id="pYield" type="number" value="88"></div>
+          <div class="f"><label>Скорость, л/ч</label><input id="pRate" type="number" value="2"></div>
+          <div class="f"><label>кВт</label><input id="pKw" type="number" value="3.5"></div>
+          <div class="f"><label>₽/кВт·ч</label><input id="pTar" type="number" value="6"></div>
+          <div class="f"><label>₽/л АС</label><input id="pPrice" type="number" value="250"></div>
+          <div class="f"><label>Хвосты ABV≤</label><input id="pTails" type="number" value="22"></div>
+          <div class="f"><label>Стоп ABV≤</label><input id="pStop" type="number" value="12"></div>
+          <div class="f"><label>T куба первые капли</label><input id="cT1" type="number" step="0.1"></div>
+          <div class="f"><label>T пара первые капли</label><input id="cT2" type="number" step="0.1"></div>
+          <div class="f"><label>Давление мм</label><input id="cP" type="number" value="748"></div>
+          </div><button class="pri" id="bStart" style="width:100%;margin-top:10px">▶ СТАРТ</button></div>
+          <div class="card hide" id="stat"><h2>Статус</h2><div class="grid">
+          <div class="st"><div class="l">Фаза</div><div class="v" id="sPh">—</div></div>
+          <div class="st"><div class="l">ABV</div><div class="v" id="sAbv">—</div></div>
+          <div class="st"><div class="l">T куба прив.</div><div class="v" id="sT1">—</div></div>
+          <div class="st"><div class="l">T пара прив.</div><div class="v" id="sT2">—</div></div>
+          <div class="st"><div class="l">АС накоп.</div><div class="v" id="sAc">—</div></div>
+          <div class="st"><div class="l">Доход/затрата</div><div class="v" id="sR">—</div></div>
+          </div><div class="bar" style="margin-top:10px"><i id="bar"></i></div></div>
+          <div class="card hide" id="meas"><h2>Замер</h2><div class="row">
+          <div class="f"><label>T куба</label><input id="mT1" type="number" step="0.1"></div>
+          <div class="f"><label>T пара</label><input id="mT2" type="number" step="0.1"></div>
+          <div class="f"><label>ABV %</label><input id="mAbv" type="number" step="0.5"></div>
+          <div class="f"><label>Объём мл</label><input id="mVol" type="number"></div>
+          <div class="f"><label>Объём как</label><select id="mMode"><option value="total">всего с начала</option><option value="interval">с прошлого</option></select></div>
+          </div><button class="grn" id="bAdd" style="width:100%;margin-top:10px">✓ Записать</button></div>
+          <div class="card hide" id="log"><h2>Журнал</h2>
+          <button id="tabT">T</button> <button id="tabA">ABV</button> <button id="tabJ">Таблица</button>
+          <canvas id="cv"></canvas><div id="tbl" class="hide" style="overflow:auto;max-height:260px"><table><tbody id="jb"></tbody></table></div>
+          <div style="margin-top:8px"><button id="bCsv">CSV</button> <button id="bJson">JSON</button> <button id="bImp">Импорт</button> <button id="bReset">Сброс</button></div>
+          <input type="file" id="file" class="hide" accept=".json,.csv"></div>
+          </div><script>
+          "use strict";const $=i=>document.getElementById(i);const num=v=>{const x=parseFloat(v);return isFinite(x)?x:null;};
+          const fmt=(v,d=1)=>v==null||!isFinite(v)?"—":v.toFixed(d);
+          let S={run:false,t0:null,ms:[],mode:"total",cal:{t1:null,t2:null,p:748},st:{V:50,abv:13,yield:88,rate:2,kw:3.5,tar:6,price:250,tails:22,stop:12}};
+          try{const s=localStorage.getItem("peregon_apk");if(s)S=JSON.parse(s);}catch(e){}
+          const save=()=>{try{localStorage.setItem("peregon_apk",JSON.stringify(S));}catch(e){}};
+          const plan=()=>S.st.V*S.st.abv/100*S.st.yield/100;
+          const ac=()=>S.ms.reduce((a,m)=>a+m.vol/1000*m.abv/100,0);
+          const vol=()=>S.ms.reduce((a,m)=>a+m.vol,0);
+          const washBp=()=>100+0.036*(S.cal.p-760)-0.62*S.st.abv;
+          const errC=()=>S.cal.t1!=null?S.cal.t1-washBp():0;
+          const errV=()=>S.cal.t2!=null?S.cal.t2-(washBp()-8):0;
+          const corr=(r,v)=>r==null||r===0?null:r-(v?errV():errC());
+          const PH=["ЖДЁМ","ГОЛОВЫ","ТЕЛО","ХВОСТЫ","СТОП"];
+          function phase(m,before){if(m.abv<=S.st.stop)return 4;if(m.abv<=S.st.tails)return 3;if(m.abv>55&&before<plan()*0.04)return 1;return 2;}
+          function phases(){let a=0,l=0;return S.ms.map(m=>{const p=phase(m,a);l=Math.max(l,p);a+=m.vol/1000*m.abv/100;return l;});}
+          function render(){const ps=phases();const l=ps.length?ps[ps.length-1]:0;const m=S.ms[S.ms.length-1];
+          $("setup").classList.toggle("hide",S.run);$("stat").classList.toggle("hide",!S.run);$("meas").classList.toggle("hide",!S.run);$("log").classList.toggle("hide",!S.run);
+          const b=$("ban");b.className="ban "+["","he","","ta","st"][l];b.firstChild.textContent=PH[l];
+          $("banH").textContent=m?("ABV "+fmt(m.abv,0)+"% · АС "+fmt(ac(),2)+" из "+fmt(plan(),2)+" л"):"Запишите первый замер";
+          $("sPh").textContent=PH[l];$("sAbv").textContent=m?fmt(m.abv,0):"—";
+          $("sT1").textContent=m?fmt(corr(m.t1,false)):"—";$("sT2").textContent=m?fmt(corr(m.t2,true)):"—";
+          $("sAc").textContent=fmt(ac(),2);$("bar").style.width=Math.min(100,ac()/plan()*100)+"%";
+          const cost=S.st.kw*S.st.tar;let r=null;if(S.ms.length>=2){const a=S.ms[S.ms.length-2],dt=(m.t-a.t)/1000;if(dt>20&&m.vol){r=(m.vol/1000/(dt/3600)*m.abv/100*S.st.price)/cost;}}
+          $("sR").textContent=r!=null?fmt(r,2):"—";
+          $("jb").innerHTML=S.ms.map((m,i)=>"<tr><td>"+(i+1)+"</td><td>"+fmt(m.abv,0)+"%</td><td>"+fmt(corr(m.t1,false))+"</td><td>"+Math.round(m.vol)+"мл</td><td>"+PH[ps[i]]+"</td><td><button data-d='"+i+"'>✕</button></td></tr>").join("");
+          draw();}
+          let tab="T";
+          function draw(){const cv=$("cv");if(tab==="J"){cv.classList.add("hide");$("tbl").classList.remove("hide");return;}cv.classList.remove("hide");$("tbl").classList.add("hide");
+          const dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+          const mins=S.ms.map(m=>(m.t-S.t0)/60000);const xm=Math.max(30,...mins);const yMin=tab==="T"?70:0,yMax=tab==="T"?100:80;
+          const X=v=>30+v/xm*(w-40),Y=v=>10+(1-(v-yMin)/(yMax-yMin))*(h-30);
+          x.strokeStyle="#3a2f20";for(let v=yMin;v<=yMax;v+=(tab==="T"?10:20)){x.beginPath();x.moveTo(30,Y(v));x.lineTo(w-10,Y(v));x.stroke();x.fillStyle="#7f6f58";x.fillText(v,4,Y(v)+3);}
+          const series=tab==="T"?[[m=>corr(m.t1,false),"#ff7a1a"],[m=>corr(m.t2,true),"#22d3ee"]]:[[m=>m.abv,"#3ddc84"]];
+          for(const[f,c]of series){x.strokeStyle=c;x.lineWidth=2;x.beginPath();let started=false;S.ms.forEach((m,i)=>{const v=f(m);if(v==null)return;const px=X(mins[i]),py=Y(v);started?x.lineTo(px,py):x.moveTo(px,py);started=true;});x.stroke();}}
+          $("bStart").onclick=()=>{S.st={V:num($("pV").value)||50,abv:num($("pAbv").value)||13,yield:num($("pYield").value)||88,rate:num($("pRate").value)||2,kw:num($("pKw").value)||3.5,tar:num($("pTar").value)||6,price:num($("pPrice").value)||250,tails:num($("pTails").value)||22,stop:num($("pStop").value)||12};
+          S.cal={t1:num($("cT1").value),t2:num($("cT2").value),p:num($("cP").value)||748};S.run=true;S.t0=Date.now();S.ms=[];save();render();};
+          $("bAdd").onclick=()=>{const abv=num($("mAbv").value);if(abv==null||abv<0||abv>96){alert("ABV 0–96");return;}
+          const prev=vol();let v=num($("mVol").value);const mode=$("mMode").value;S.mode=mode;
+          if(v==null||v<=0){const p=S.ms[S.ms.length-1];const dt=p?(Date.now()-p.t)/1000:(Date.now()-S.t0)/1000;v=Math.round(S.st.rate*Math.max(1,dt)/3600*1000);}
+          else if(mode==="total")v=Math.max(0,v-prev);
+          S.ms.push({t:Date.now(),t1:num($("mT1").value)||0,t2:num($("mT2").value)||0,abv,vol:v});
+          ["mT1","mT2","mAbv","mVol"].forEach(i=>$(i).value="");save();render();};
+          $("jb").onclick=e=>{const d=e.target.dataset.d;if(d!=null){S.ms.splice(+d,1);save();render();}};
+          $("tabT").onclick=()=>{tab="T";draw();};$("tabA").onclick=()=>{tab="A";draw();};$("tabJ").onclick=()=>{tab="J";draw();};
+          $("bCsv").onclick=()=>{let a=0;const rows=S.ms.map((m,i)=>{a+=m.vol/1000*m.abv/100;return[i+1,Math.round((m.t-S.t0)/1000),m.abv,m.t1,m.t2,Math.round(m.vol),a.toFixed(3)].join(",");});dl("peregon.csv","﻿"+rows.join("\n"),"text/csv");};
+          $("bJson").onclick=()=>dl("peregon.json",JSON.stringify(S),"application/json");
+          $("bImp").onclick=()=>$("file").click();
+          $("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);save();render();}catch(err){alert("Не JSON");}};r.readAsText(f);};
+          $("bReset").onclick=()=>{if(prompt("Введите СБРОС")==="СБРОС"){S={run:false,t0:null,ms:[],mode:"total",cal:{t1:null,t2:null,p:748},st:S.st};save();render();}};
+          function dl(n,c,t){const b=new Blob([c],{type:t});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();}
+          render();
+          </script></body></html>
+          HTMLEOF
+          fi
 
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -44,61 +151,35 @@ jobs:
           rootProject.name = "Peregon"
           include ":app"
           EOF
-
           cat > build.gradle <<'EOF'
           plugins { id 'com.android.application' version '8.5.2' apply false }
           EOF
-
           cat > gradle.properties <<'EOF'
           org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
           android.useAndroidX=true
           EOF
-
           cat > app/build.gradle <<'EOF'
           plugins { id 'com.android.application' }
           android {
             namespace 'ru.peregon.app'
             compileSdk 34
-            defaultConfig {
-              applicationId "ru.peregon.app"
-              minSdk 26
-              targetSdk 34
-              versionCode 1
-              versionName "1.0"
-            }
-            compileOptions {
-              sourceCompatibility JavaVersion.VERSION_17
-              targetCompatibility JavaVersion.VERSION_17
-            }
+            defaultConfig { applicationId "ru.peregon.app"; minSdk 26; targetSdk 34; versionCode 1; versionName "1.0" }
+            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
           dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
           EOF
-
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-            <application
-              android:label="Перегон"
-              android:icon="@mipmap/ic_launcher"
-              android:roundIcon="@mipmap/ic_launcher"
-              android:theme="@style/Theme.Peregon"
-              android:allowBackup="true">
-              <activity
-                android:name=".MainActivity"
-                android:exported="true"
-                android:configChanges="orientation|screenSize|keyboardHidden">
-                <intent-filter>
-                  <action android:name="android.intent.action.MAIN" />
-                  <category android:name="android.intent.category.LAUNCHER" />
-                </intent-filter>
+            <application android:label="Перегон" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Peregon" android:allowBackup="true">
+              <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
               </activity>
             </application>
           </manifest>
           EOF
-
           cat > app/src/main/java/ru/peregon/app/MainActivity.java <<'EOF'
           package ru.peregon.app;
-
           import android.app.Activity;
           import android.os.Bundle;
           import android.view.WindowManager;
@@ -107,12 +188,9 @@ jobs:
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import androidx.webkit.WebViewAssetLoader;
-
           public class MainActivity extends Activity {
             private WebView w;
-
-            @Override
-            protected void onCreate(Bundle s) {
+            @Override protected void onCreate(Bundle s) {
               super.onCreate(s);
               getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
               w = new WebView(this);
@@ -120,82 +198,53 @@ jobs:
               w.getSettings().setDomStorageEnabled(true);
               w.getSettings().setDatabaseEnabled(true);
               w.getSettings().setMediaPlaybackRequiresUserGesture(false);
-              w.getSettings().setUserAgentString(
-                  w.getSettings().getUserAgentString() + " PeregonApp/1.0");
               final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
-                  .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
-                  .build();
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
               w.setWebViewClient(new WebViewClient() {
-                @Override
-                public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-                  return loader.shouldInterceptRequest(r.getUrl());
-                }
-                @Override
-                public void onPageFinished(WebView v, String url) {
-                  v.evaluateJavascript(
-                    "try{var b=document.getElementById('btnInstallApp');if(b)b.classList.add('hide');}catch(e){}",
-                    null);
-                }
+                @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return loader.shouldInterceptRequest(r.getUrl()); }
               });
               setContentView(w);
               w.loadUrl("https://appassets.androidplatform.net/assets/index.html");
             }
-
-            @Override
-            public void onBackPressed() {
-              if (w != null && w.canGoBack()) w.goBack();
-              else super.onBackPressed();
-            }
-
-            @Override
-            protected void onDestroy() {
-              if (w != null) w.destroy();
-              super.onDestroy();
-            }
+            @Override public void onBackPressed() { if (w != null && w.canGoBack()) w.goBack(); else super.onBackPressed(); }
+            @Override protected void onDestroy() { if (w != null) w.destroy(); super.onDestroy(); }
           }
           EOF
-
           cat > app/src/main/res/values/themes.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-            <style name="Theme.Peregon" parent="android:Theme.Material.NoActionBar">
-              <item name="android:statusBarColor">#0c0a07</item>
-              <item name="android:navigationBarColor">#0c0a07</item>
-              <item name="android:windowBackground">#0c0a07</item>
-            </style>
-          </resources>
+          <resources><style name="Theme.Peregon" parent="android:Theme.Material.NoActionBar">
+            <item name="android:statusBarColor">#0c0a07</item><item name="android:navigationBarColor">#0c0a07</item><item name="android:windowBackground">#0c0a07</item>
+          </style></resources>
           EOF
-
           cat > app/src/main/res/values/colors.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <resources><color name="ic_bg">#0c0a07</color></resources>
           EOF
-
           cat > app/src/main/res/drawable/ic_fg.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <vector xmlns:android="http://schemas.android.com/apk/res/android"
-            android:width="108dp" android:height="108dp"
-            android:viewportWidth="108" android:viewportHeight="108">
-            <path android:fillColor="#ff7a1a" android:pathData="M54,26a16,16 0 1,0 0.1,0z" />
-            <path android:fillColor="#ffb020" android:pathData="M48,32a6,6 0 1,0 0.1,0z" />
-            <path android:fillColor="#ff7a1a" android:pathData="M50,58h8v14a4,4 0 0,1 -8,0z" />
-            <path android:fillColor="#5c4a30" android:pathData="M34,78h40v4a2,2 0 0,1 -2,2h-36a2,2 0 0,1 -2,-2z" />
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#ff7a1a" android:pathData="M54,26a16,16 0 1,0 0.1,0z"/>
+            <path android:fillColor="#ffb020" android:pathData="M48,32a6,6 0 1,0 0.1,0z"/>
+            <path android:fillColor="#ff7a1a" android:pathData="M50,58h8v14a4,4 0 0,1 -8,0z"/>
           </vector>
           EOF
-
           cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-            <background android:drawable="@color/ic_bg" />
-            <foreground android:drawable="@drawable/ic_fg" />
+            <background android:drawable="@color/ic_bg"/><foreground android:drawable="@drawable/ic_fg"/>
           </adaptive-icon>
           EOF
 
-      - name: Build debug APK
+      - name: Ensure Android SDK 34
+        run: |
+          if [ ! -d "$ANDROID_HOME/platforms/android-34" ]; then
+            yes | sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          fi
+
+      - name: Build APK
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: peregon-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -204,7 +253,6 @@ jobs:
         run: |
           gh release create "v1.0.${{ github.run_number }}" \
             app/build/outputs/apk/debug/app-debug.apk \
-            --title "Перегон · APK" \
-            --notes "Автоматическая сборка приложения."
+            --title "Перегон · APK" --notes "Автосборка"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
